@@ -6,8 +6,8 @@
     uv run python deploy/release/release.py self-gate
     uv run python deploy/release/release.py sentinelci --version X.Y.Z [--key ~/.sentinelci/release.key]
 
-During the private phase the laptop is the only signer (ADR-0011, decision 7): the release key never reaches
-GitHub. In order, and nothing past a failed step runs:
+Until keyless signing (ADR-0016, step 2), the laptop is the only signer (ADR-0011, decision 7): the release
+key never reaches GitHub. In order, and nothing past a failed step runs:
 
 1. Preconditions, the laptop analog of ADR-0008 (the CLI, lock, policies and waivers that decide, and this
    script, are the reviewed ones): the working tree is clean, no tracked file is hidden from `git status` by
@@ -952,8 +952,12 @@ def sign(
         trust = sentinel("verify", reference, "--key", str(settings.public_key), "--repo", REPO,
                          "--builder-id", builder_id(), *settings.tool_args())  # fmt: skip
         reports = []
-        for mode in (["--registry-http"], ["--evidence", str(paths.evidence)]):
-            verified = run([*trust, *mode], check=False)
+        # Each mode's report also as JSON (schemas/trust-report.v1.json), next to the decision: what
+        # `sentinel upload-release --trust-report` sends to the platform (cli/README.md).
+        modes = (("registry", ["--registry-http"]), ("evidence", ["--evidence", str(paths.evidence)]))
+        for name, mode in modes:
+            report_json = ["--report-json", str(paths.evidence / f"trust-report.{name}.json")]
+            verified = run([*trust, *mode, *report_json], check=False)
             reports.append(verified.stdout)
             if verified.returncode != 0:
                 print(verified.stdout, end="", file=sys.stderr)
