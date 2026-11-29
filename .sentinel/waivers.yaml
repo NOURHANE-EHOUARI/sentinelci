@@ -64,20 +64,20 @@ waivers:
     vulnerability: CVE-2026-107496
     purl: "pkg:deb/debian/libssl3t64"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-107496-openssl
     vulnerability: CVE-2026-107496
     purl: "pkg:deb/debian/openssl"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-107496-openssl-provider-legacy
     vulnerability: CVE-2026-107496
     purl: "pkg:deb/debian/openssl-provider-legacy"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-119373-libsqlite3-0
     vulnerability: CVE-2026-119373
     purl: "pkg:deb/debian/libsqlite3-0"
@@ -190,8 +190,8 @@ waivers:
     vulnerability: CVE-2026-76844
     purl: "pkg:deb/debian/zlib1g"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Fixed in Debian, not yet in the official python:3.12.16-slim-trixie image; remove it at the first rebuilt digest."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Fixed in the official image's rebuilt digest sha256:5b5fe805 (29 November), not in the digest the release pins. Renewed once so v1.0.0 ships on the base it was measured on; bump the base and remove it right after v1.0.0."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-78408-bsdutils
     vulnerability: CVE-2026-78408
     purl: "pkg:deb/debian/bsdutils"
@@ -376,44 +376,44 @@ waivers:
     vulnerability: CVE-2026-85091
     purl: "pkg:deb/debian/zlib1g"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Fixed in Debian, not yet in the official python:3.12.16-slim-trixie image; remove it at the first rebuilt digest."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Fixed in the official image's rebuilt digest sha256:5b5fe805 (29 November), not in the digest the release pins. Renewed once so v1.0.0 ships on the base it was measured on; bump the base and remove it right after v1.0.0."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-88822-libssl3t64
     vulnerability: CVE-2026-88822
     purl: "pkg:deb/debian/libssl3t64"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-88822-openssl
     vulnerability: CVE-2026-88822
     purl: "pkg:deb/debian/openssl"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-88822-openssl-provider-legacy
     vulnerability: CVE-2026-88822
     purl: "pkg:deb/debian/openssl-provider-legacy"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-88823-libssl3t64
     vulnerability: CVE-2026-88823
     purl: "pkg:deb/debian/libssl3t64"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-88823-openssl
     vulnerability: CVE-2026-88823
     purl: "pkg:deb/debian/openssl"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-88823-openssl-provider-legacy
     vulnerability: CVE-2026-88823
     purl: "pkg:deb/debian/openssl-provider-legacy"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-91094-dpkg
     vulnerability: CVE-2026-91094
     purl: "pkg:deb/debian/dpkg"
@@ -448,35 +448,35 @@ waivers:
     vulnerability: CVE-2026-95691
     purl: "pkg:deb/debian/libssl3t64"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-95691-openssl
     vulnerability: CVE-2026-95691
     purl: "pkg:deb/debian/openssl"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-95691-openssl-provider-legacy
     vulnerability: CVE-2026-95691
     purl: "pkg:deb/debian/openssl-provider-legacy"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-95692-libssl3t64
     vulnerability: CVE-2026-95692
     purl: "pkg:deb/debian/libssl3t64"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-95692-openssl
     vulnerability: CVE-2026-95692
     purl: "pkg:deb/debian/openssl"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
   - id: base-CVE-2026-95692-openssl-provider-legacy
     vulnerability: CVE-2026-95692
     purl: "pkg:deb/debian/openssl-provider-legacy"
     owner: "@NOURHANE-EHOUARI"
-    justification: "Open in Debian: trixie is still vulnerable, with no fix and no no-dsa (OpenSSL advisory of 10 November); remove it at the first rebuilt digest with the fix."
-    expires_at: "2026-11-29T18:00:48Z"
+    justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
