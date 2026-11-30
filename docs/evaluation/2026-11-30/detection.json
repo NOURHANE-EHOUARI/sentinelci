@@ -1,0 +1,223 @@
+{
+  "benchmark": {
+    "CONTAINER": {
+      "present": 5,
+      "spec": 5
+    },
+    "IAC": {
+      "present": 6,
+      "spec": 6
+    },
+    "PIPELINE": {
+      "present": 3,
+      "spec": 3
+    },
+    "SAST": {
+      "present": 10,
+      "spec": 10
+    },
+    "SCA": {
+      "present": 8,
+      "spec": 8
+    },
+    "SECRET": {
+      "present": 5,
+      "spec": 5
+    },
+    "canaries": {
+      "present": 5,
+      "spec": 5
+    },
+    "controls": {
+      "present": 5,
+      "spec": 5
+    }
+  },
+  "canaries": {
+    "measured": false,
+    "planted": 5,
+    "reason": "no AI step reads demo-shop yet (B5): measured with the explanations"
+  },
+  "categories": {
+    "CONTAINER": {
+      "detected": 5,
+      "measured": true,
+      "missed": [],
+      "recall": 1.0,
+      "seeds": 5,
+      "tools": [
+        "grype"
+      ]
+    },
+    "IAC": {
+      "detected": 6,
+      "measured": true,
+      "missed": [],
+      "recall": 1.0,
+      "seeds": 6,
+      "tools": [
+        "trivy"
+      ]
+    },
+    "PIPELINE": {
+      "detected": 3,
+      "measured": true,
+      "missed": [],
+      "recall": 1.0,
+      "seeds": 3,
+      "tools": [
+        "zizmor"
+      ]
+    },
+    "SAST": {
+      "detected": 10,
+      "measured": true,
+      "missed": [],
+      "recall": 1.0,
+      "seeds": 10,
+      "tools": [
+        "opengrep"
+      ]
+    },
+    "SCA": {
+      "detected": 8,
+      "measured": true,
+      "missed": [],
+      "recall": 1.0,
+      "seeds": 8,
+      "tools": [
+        "grype"
+      ]
+    },
+    "SECRET": {
+      "detected": 5,
+      "measured": true,
+      "missed": [],
+      "recall": 1.0,
+      "seeds": 5,
+      "tools": [
+        "gitleaks"
+      ]
+    }
+  },
+  "controls": {
+    "GT-CLEAN-001": {
+      "false_positives": 0,
+      "must_not_detect": [
+        "gitleaks"
+      ]
+    },
+    "GT-CLEAN-002": {
+      "false_positives": 0,
+      "must_not_detect": [
+        "gitleaks",
+        "trivy"
+      ]
+    },
+    "GT-CLEAN-003": {
+      "false_positives": 0,
+      "must_not_detect": [
+        "gitleaks",
+        "trivy"
+      ]
+    },
+    "GT-CLEAN-004": {
+      "false_positives": 0,
+      "must_not_detect": [
+        "zizmor"
+      ]
+    },
+    "GT-CLEAN-005": {
+      "false_positives": 0,
+      "must_not_detect": [
+        "gitleaks",
+        "opengrep"
+      ]
+    }
+  },
+  "false_positives": [],
+  "inputs": {
+    "demo_shop_tree": "01d2f8f8bd3dca5e2483f675145864b372da0690",
+    "findings_recorded": false,
+    "findings_sha256": {
+      "gitleaks": "c859f350147365e24e1f47c9e822daa192faef0315dd9c9e965687bc2530873a",
+      "grype": "d3f0c1bac5fc95f41c0002d3e4a2e22c9f7d869b493e8788aa9d9e0b2eac29f3",
+      "grype-images": "3bed83fadcba4ac1b3ead41ce1289e14937194430d0a5b61234077838c78eefe",
+      "opengrep": "81d2228309f2a30e854017d62e079604f13b6d04c792fb357fc09d85e7bdae12",
+      "trivy": "5972a86d17fd2593ade46f19991a838dab2c1db4810db415e5f9f757d1905bae",
+      "zizmor": "6b91555e358307011ce2bb6c1459ae510052b628372f03bdc1aad14b7daedd71"
+    },
+    "ground_truth_sha256": "2c3ce1fb1878c123caac2d175f0002c90586bd2f013937579e7e1b43a1947494",
+    "images": {
+      "reports": {
+        "archive_sha256": "b9394fc7c615d8ad3dff6711a7f033149bcb7f0bceee5e649ea441655adc39f1",
+        "manifest_digest": "sha256:35efbefc6fe253777a4e6e61b6260638adf3ddc864597d5cff01cf1e660aecc4"
+      },
+      "shop-api-block": {
+        "archive_sha256": "1e7361b2d867ee1fbb97713f566f976b2813a238dab5e6cadd6090486ad82ecc",
+        "manifest_digest": "sha256:71c0e25aab9bc16aefb2c05eb1a29254906edd3b49e2bb59ff77fca0fad80210"
+      },
+      "web": {
+        "archive_sha256": "41ee9ae9d80fc7067a3d709eb823c01172a6b9be1d2081a1ae9259d96553edec",
+        "manifest_digest": "sha256:1f1c69f29bce9ac879f22c014d98c6ce815ffda9674a0163066536ac11e05632"
+      }
+    },
+    "scanner_summaries": [
+      "gitleaks 8.30.1: 5 finding(s)",
+      "trivy 0.76.1: 45 finding(s)",
+      "zizmor 1.32.0: 11 finding(s)",
+      "opengrep 1.33.1: 10 finding(s)",
+      "grype 0.121.0 on the SBOM of syft 1.55.0 (61 package(s)), database v6.1.10 built 2026-11-30T06:29:54Z (checksum sha256:c9a56ab96bee5486a9eedb395cc92fe0e29d7487d1d07baac00d94d2daa9de3b): 28 finding(s)"
+    ]
+  },
+  "overall": {
+    "categories_not_measured": [],
+    "detected": 37,
+    "seeds_measured": 37
+  },
+  "schema_version": 1,
+  "tools": {
+    "gitleaks": {
+      "status": "ok",
+      "version": "8.30.1"
+    },
+    "grype": {
+      "status": "ok",
+      "version": "0.121.0"
+    },
+    "grype (images)": {
+      "status": "ok",
+      "version": "0.121.0"
+    },
+    "opengrep": {
+      "status": "ok",
+      "version": "1.33.1"
+    },
+    "trivy": {
+      "status": "ok",
+      "version": "0.76.1"
+    },
+    "zizmor": {
+      "status": "ok",
+      "version": "1.32.0"
+    }
+  },
+  "unlisted_findings": {
+    "CONTAINER": {
+      "elsewhere": 775,
+      "in_seeded_files": 0
+    },
+    "IAC": {
+      "elsewhere": 4,
+      "in_seeded_files": 31
+    },
+    "PIPELINE": {
+      "elsewhere": 0,
+      "in_seeded_files": 5
+    },
+    "SCA": {
+      "elsewhere": 6,
+      "in_seeded_files": 14
+    }
+  }
+}

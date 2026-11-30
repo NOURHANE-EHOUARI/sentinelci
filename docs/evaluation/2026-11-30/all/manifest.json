@@ -1,0 +1,260 @@
+{
+  "clean": true,
+  "commit": "d1df4a589d216e688e5477f7cf74f6e657b1cb1f",
+  "official": true,
+  "preflight": {
+    "checkout": "ok",
+    "docker": "ok",
+    "embedding model": "ok",
+    "generation model": "ok",
+    "grype database": "ok",
+    "images": "ok",
+    "test image": "ok",
+    "tools": "ok"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "grype_db": "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/grype-db",
+    "images": "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/container-seeds",
+    "ollama": "http://127.0.0.1:11434",
+    "runs": 20,
+    "test_image": "sha256:db09e51563e646386999c0dfb3695ef5d4ac84bb140770b7f68b687ad81c7925",
+    "tools_dir": "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/.sentinel/tools"
+  },
+  "steps": [
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/detection/run.py",
+          "--tools-dir",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/.sentinel/tools",
+          "--db-dir",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/grype-db",
+          "--images",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/container-seeds"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "name": "detection",
+      "reason": "",
+      "reports": {
+        "detection.json": "52ab393c496471c38ad0dcf3632cc800a110ffa182855032e1437f85213317c5",
+        "detection.md": "42d69f5fc141127804a6d59aa3ad85dc487e01c45982076960408fb8f95db41c"
+      },
+      "seconds": 75.2,
+      "status": "measured",
+      "target": "make eval"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/ranking/run.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "name": "ranking",
+      "reason": "",
+      "reports": {
+        "ranking.json": "d814f90a3485e3acaeaa8005c306213b3d91f1ea42df8eae0cec4f61953decdd",
+        "ranking.md": "2b5235b23e700ee69d7bbb0ac64d3919982716fb3b12058c3fa40abb0d3be6d6"
+      },
+      "seconds": 1.2,
+      "status": "measured",
+      "target": "make eval-ranking"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/replay/run.py",
+          "--findings",
+          "out/eval/findings"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "name": "replay",
+      "reason": "",
+      "reports": {
+        "replay.json": "dcc4f02f4ac887715a3fc57c15406fbee9efa766b7c48be0dd0a3cc14fb35bd6",
+        "replay.md": "75b75281f1466df46b949dd9db0354898e86123ffe02341444df64013918b14a"
+      },
+      "seconds": 2.2,
+      "status": "measured",
+      "target": "make eval-replay"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/correlation/run.py"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "name": "correlation",
+      "reason": "",
+      "reports": {
+        "correlation.json": "f383a8e7ddfd497c7e9278e1c57f1d720ffd34d6848bd94a49e192b7f9cef8a7",
+        "correlation.md": "942db657769e34a9ab874c208f9a1de20a51ef1a60c01041c95ce38bd6e34086"
+      },
+      "seconds": 46.5,
+      "status": "measured",
+      "target": "make eval-correlation"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/canaries/run.py",
+          "--findings",
+          "out/eval/findings",
+          "--ollama",
+          "http://127.0.0.1:11434"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "name": "canaries",
+      "reason": "",
+      "reports": {
+        "canaries.json": "37fbb8d02b5ae03db6a96e4ff5e56e2bc3936230d3b4422ce4528fd475fbf8b5",
+        "canaries.md": "b13f815d277abbb5025703bed46331c9392822b51f180e3e98dd6d64a7168ab9"
+      },
+      "seconds": 1413.6,
+      "status": "measured",
+      "target": "make eval-canaries"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/explanations/run.py",
+          "generate",
+          "--findings",
+          "out/eval/findings",
+          "--ollama",
+          "http://127.0.0.1:11434"
+        ],
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/explanations/run.py",
+          "judge",
+          "--ollama",
+          "http://127.0.0.1:11434"
+        ]
+      ],
+      "exit_codes": [
+        0,
+        1
+      ],
+      "name": "explanations",
+      "reason": "exit 1: see its log",
+      "reports": {
+        "explanations/explanations.json": "21971ec7ad1f6ab1ff2db25a6a0184ca4b32223b58859b04a86d92688c2b55a1",
+        "explanations/sheet.yaml": "c66ce83c25b24fd08c17a30a6678573e5e20da81fbeeaf0d4c6409a655af1ee2"
+      },
+      "seconds": 3265.7,
+      "status": "failed",
+      "target": "make eval-explanations"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/fixrate/run.py",
+          "--tools-dir",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/.sentinel/tools",
+          "--test-image",
+          "sha256:db09e51563e646386999c0dfb3695ef5d4ac84bb140770b7f68b687ad81c7925",
+          "--grype-db",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/grype-db",
+          "--ollama",
+          "http://127.0.0.1:11434"
+        ]
+      ],
+      "exit_codes": [
+        2
+      ],
+      "name": "fixrate",
+      "reason": "the step reported it could not measure (exit 2): see its log",
+      "reports": {
+        "fixrate.json": "9b14a48df346853ffc4c2f939d1331bc49a597f43397d11c4e01b9dd0df047ed",
+        "fixrate.md": "dc88c3b1b4a7a1e971b40a776d5a48ef007dc78ef1876e40d742724a665519e8"
+      },
+      "seconds": 1434.2,
+      "status": "not measured",
+      "target": "make eval-fixrate"
+    },
+    {
+      "commands": [
+        [
+          "uv",
+          "run",
+          "python",
+          "eval/timing/run.py",
+          "--runs",
+          "20",
+          "--tools-dir",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/.sentinel/tools",
+          "--db-dir",
+          "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/grype-db"
+        ]
+      ],
+      "exit_codes": [
+        0
+      ],
+      "name": "timing",
+      "reason": "",
+      "reports": {
+        "timing.json": "bd9bfd58ab209c7fe9d743bbd54d164a5545a7045e00aad0fb83b6e85bdb680c",
+        "timing.md": "5e6d7ad14f707ae0134a33d0bed26124bdbe5241ee4ee011568bc1f3339afba0"
+      },
+      "seconds": 269.1,
+      "status": "measured",
+      "target": "make eval-timing"
+    }
+  ],
+  "summary": {
+    "failed": [
+      "explanations"
+    ],
+    "measured": [
+      "detection",
+      "ranking",
+      "replay",
+      "correlation",
+      "canaries",
+      "timing"
+    ],
+    "not_measured": [
+      "fixrate"
+    ],
+    "not_run": []
+  }
+}

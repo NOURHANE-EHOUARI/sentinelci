@@ -1,0 +1,54 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+SentinelCI verdict: BLOCK  decision e70bf975-a275-5a33-987e-08d999a207b9
+  SC-001  BLOCK  Hard-coded secret  (1 finding)
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-secret/decision.json
+SentinelCI verdict: PASS  decision 42c911a9-0a9c-5e44-b47a-b486531517b1
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/pr-secret-already-on-base/decision.json
+SentinelCI verdict: BLOCK  decision 8a770fb6-9113-5d7d-a8f0-358f47b1ad26
+  SC-001  BLOCK  Hard-coded secret  (1 finding)
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/pr-secret-copied-to-new-file/decision.json
+SentinelCI verdict: PASS  decision 96079c14-a5e8-5741-8104-6639dd07b814
+Waivers applied: waiver-2026-001
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-waived-secret/decision.json
+SentinelCI verdict: BLOCK  decision b20be5f8-c815-5de3-9858-241074b7d9bc
+  SC-001  BLOCK  Hard-coded secret  (1 finding)
+  SC-005  BLOCK  Invalid waiver waiver-2026-001 (entry 1): missing owner  (1 finding)
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-waiver-without-owner/decision.json
+SentinelCI verdict: PASS  decision 33ca60ac-c243-5c9a-98e9-2d03bb972068
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-clean/decision.json
+SentinelCI verdict: PASS  decision 97361cd9-bc2a-5200-88c6-e4edc9356855
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-clean-with-service-context/decision.json
+SentinelCI verdict: BLOCK  decision 172a9ac3-6fd0-52ac-bb3a-31ee68d444e6
+  SC-010  BLOCK  Scanner failure: opengrep timeout (opengrep timed out after 900 s)  (0 findings)
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-scanner-timeout/decision.json
+SentinelCI verdict: BLOCK  decision 2a40ef9b-95fd-523d-a5e2-3b3f344c5603
+  SC-010  BLOCK  Tool status missing: release requires gitleaks, grype, opengrep, syft, trivy, zizmor  (0 findings)
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/corpus/release-without-tool-status/decision.json
+SentinelCI verdict: BLOCK  decision 5c2eaec3-930b-5af3-945c-c488a05a5344
+  SC-001  BLOCK  Hard-coded secret  (5 findings)
+  SC-002  BLOCK  P0 finding not waived (unscored findings count at their worst-case priority)  (30 findings)
+  SC-009  BLOCK  High-severity CI workflow issue  (7 findings)
+  SC-011  BLOCK  Misconfiguration that exposes the service by itself  (6 findings)
+Decision written to /tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/out/eval/replay/demo/decision.json
+# Replay identity (B8)
+
+**10 of 10 decisions replay identically (100.0%).** SPEC section 3 asks for 100%. Each decision was recorded with `sentinel evaluate --store` and replayed with this checkout's engine (`sentinel replay --all`).
+
+Same checkout, same tools: this shows that the store holds every input and that the engine is deterministic here. A decision recorded with another engine, OPA or policy version is the nightly job's to replay (`replay-nightly.yml`), or `--record-to` and `--replay-from`'s.
+
+| Decision | Verdict | Replay |
+|---|---|---|
+| demo-shop (make eval, local) | BLOCK | identical |
+| pr-secret-already-on-base | PASS | identical |
+| pr-secret-copied-to-new-file | BLOCK | identical |
+| release-clean | PASS | identical |
+| release-clean-with-service-context | PASS | identical |
+| release-scanner-timeout | BLOCK | identical |
+| release-secret | BLOCK | identical |
+| release-waived-secret | PASS | identical |
+| release-waiver-without-owner | BLOCK | identical |
+| release-without-tool-status | BLOCK | identical |
+
+`sentinel replay --all`: 10 identical, 0 skipped, 0 differ, 0 cannot replay.
+demo-shop (make eval, local) findings by sha256: gitleaks c859f350147365e24e1f47c9e822daa192faef0315dd9c9e965687bc2530873a, grype d3f0c1bac5fc95f41c0002d3e4a2e22c9f7d869b493e8788aa9d9e0b2eac29f3, opengrep 81d2228309f2a30e854017d62e079604f13b6d04c792fb357fc09d85e7bdae12, trivy 5972a86d17fd2593ade46f19991a838dab2c1db4810db415e5f9f757d1905bae, zizmor 6b91555e358307011ce2bb6c1459ae510052b628372f03bdc1aad14b7daedd71
+

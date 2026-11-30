@@ -1,0 +1,75 @@
+{
+  "compared": 10,
+  "decisions": {
+    "demo-shop (make eval, local)": {
+      "decision_id": "5c2eaec3-930b-5af3-945c-c488a05a5344",
+      "replay": "identical",
+      "verdict": "BLOCK"
+    },
+    "pr-secret-already-on-base": {
+      "decision_id": "42c911a9-0a9c-5e44-b47a-b486531517b1",
+      "replay": "identical",
+      "verdict": "PASS"
+    },
+    "pr-secret-copied-to-new-file": {
+      "decision_id": "8a770fb6-9113-5d7d-a8f0-358f47b1ad26",
+      "replay": "identical",
+      "verdict": "BLOCK"
+    },
+    "release-clean": {
+      "decision_id": "33ca60ac-c243-5c9a-98e9-2d03bb972068",
+      "replay": "identical",
+      "verdict": "PASS"
+    },
+    "release-clean-with-service-context": {
+      "decision_id": "97361cd9-bc2a-5200-88c6-e4edc9356855",
+      "replay": "identical",
+      "verdict": "PASS"
+    },
+    "release-scanner-timeout": {
+      "decision_id": "172a9ac3-6fd0-52ac-bb3a-31ee68d444e6",
+      "replay": "identical",
+      "verdict": "BLOCK"
+    },
+    "release-secret": {
+      "decision_id": "e70bf975-a275-5a33-987e-08d999a207b9",
+      "replay": "identical",
+      "verdict": "BLOCK"
+    },
+    "release-waived-secret": {
+      "decision_id": "96079c14-a5e8-5741-8104-6639dd07b814",
+      "replay": "identical",
+      "verdict": "PASS"
+    },
+    "release-waiver-without-owner": {
+      "decision_id": "b20be5f8-c815-5de3-9858-241074b7d9bc",
+      "replay": "identical",
+      "verdict": "BLOCK"
+    },
+    "release-without-tool-status": {
+      "decision_id": "2a40ef9b-95fd-523d-a5e2-3b3f344c5603",
+      "replay": "identical",
+      "verdict": "BLOCK"
+    }
+  },
+  "identical": 10,
+  "identity": 1.0,
+  "inputs": {
+    "demo-shop (make eval, local)": {
+      "gitleaks": "c859f350147365e24e1f47c9e822daa192faef0315dd9c9e965687bc2530873a",
+      "grype": "d3f0c1bac5fc95f41c0002d3e4a2e22c9f7d869b493e8788aa9d9e0b2eac29f3",
+      "opengrep": "81d2228309f2a30e854017d62e079604f13b6d04c792fb357fc09d85e7bdae12",
+      "trivy": "5972a86d17fd2593ade46f19991a838dab2c1db4810db415e5f9f757d1905bae",
+      "zizmor": "6b91555e358307011ce2bb6c1459ae510052b628372f03bdc1aad14b7daedd71"
+    }
+  },
+  "mode": "same run",
+  "skipped": 0,
+  "summary": {
+    "cannot": 0,
+    "differ": 0,
+    "identical": 10,
+    "skipped": 0
+  },
+  "total": 10
+}
