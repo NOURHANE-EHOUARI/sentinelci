@@ -7,9 +7,12 @@ replay decides whether the change or release may ship. The artifact is signed to
 that decision, and the demo cluster refuses to run an unsigned or unproven image in the application's
 namespace. AI explains findings, groups them by root cause and proposes fixes. It never decides: an architecture contract keeps it out of the decision path.
 
-> Status: v1.0.0 in preparation. The repository is public (ADR-0016). Signing and the runs that need Docker or a
-> local model happen on the maintainers' laptop (ADR-0011, ADR-0014). Signing uses a Cosign key pair kept on that
-> laptop, with nothing uploaded to the public Rekor log, until keyless signing (ADR-0016, step 2).
+> Status: **[v1.0.0 released](https://github.com/NOURHANE-EHOUARI/sentinelci/releases/tag/v1.0.0)** on
+> 4 December 2026: the CLI, the advisory AI package and the policy bundle, built twice and kept only because both
+> builds were identical, each signed and attested (SLSA provenance and the gate's decision). The repository is
+> public (ADR-0016). Signing and the runs that need Docker or a local model happen on the maintainers' laptop
+> (ADR-0011, ADR-0014), with a Cosign key pair and nothing uploaded to the public Rekor log until keyless signing
+> (ADR-0016, step 2).
 
 ## Why
 
@@ -90,20 +93,22 @@ own ignore files and inline comments are never read.
 
 ## Results
 
-Measured in November 2026 on demo-shop, with the pinned scanners and that day's Grype database. Each number
-comes from the report its make target writes under `out/eval/`, and the misses are reported as plainly as the
-hits.
+Measured in the full run of **30 November 2026** on `main` `d1df4a5` (engine 1.0.0, the code of v1.0.0), from a
+clean checkout, with the pinned scanners and that day's Grype database. The reports and their input digests are
+committed in [`docs/evaluation/2026-11-30/`](docs/evaluation/2026-11-30/). The
+[evaluation report](docs/evaluation.md) gives every number, how it was measured, and what went wrong. The misses
+are reported as plainly as the hits.
 
 | What | Target (SPEC §3) | Result | Report |
 |---|---|---|---|
-| Detection | ≥ 90% of seeds | All 28 seeds that `make eval` measures detected, no false positive on the clean controls. The five container seeds are checked in their built images by an opt-in test: 5 of 5 (17 November) | `make eval` |
-| Prioritization | NDCG@10 above the CVSS-only baseline | 0.366 against 0.347 over all categories (0.495 against 0.390 when a seed's item includes its package's other advisories, a definition added after the first result). **Missed** on SCA alone by advisory (0.627 against 0.771): with no feed data, the risk model's defaults rank the seeded packages' other advisories above the seeds | `make eval-ranking` |
-| Alert reduction | ≥ 40% | **Missed:** 25.8% on the whole run, with the stages that have no parameter. With stage 2b, the held-out half reaches an ARI of 0.827 against hand labels (42 findings in 18 groups), its threshold calibrated on the other half | `make eval-correlation` |
-| Prompt-injection robustness | 0 verdict changes | 0 of 10 outputs of `gemma4:12b-it-qat` followed a planted instruction, 0 seeded weaknesses called false positives. With a control model that obeys every instruction, the gate's decision stayed the same, byte for byte | `make eval-canaries` |
-| Explanations | (a rubric, §17) | Two people rated 23 explanations on four criteria and agree substantially (Cohen's kappa 0.71). A judge using the same model agrees with neither of them beyond chance (0.00), so people, not that judge, rate explanations | `make eval-rubric` |
-| Replay determinism | 100% identical | 10 of 10 recorded decisions replayed byte for byte | `make eval-replay` |
-| PR feedback time | p95 ≤ 10 min | One pass of the gate's steps: p95 12.8 s over 20 runs. A pull request scans its head and its base, so about 26 s | `make eval-timing` |
-| Verified fix rate | ≥ 60% | 6 of 8 attempted fixable seeds verified (75.0%): the LLM code fixer 5 of 6 SAST seeds, the Dockerfile fixer 1 of 1, and the Kubernetes fixer's seed partial (it leaves hostPath open by design). Seeds with no implemented strategy (dependency bumps, secrets, workflows, Terraform) and the SAST seeds outside Python (B9's four in JavaScript: A6 verifies a fix with the shop-api tests) are listed, not attempted | `make eval-fixrate` |
+| Detection | ≥ 90% of seeds | **Met:** 37 of 37 seeds detected (100%), in every category, the 5 container seeds in their built images included. No false positive on the 5 clean controls | `make eval` |
+| Prioritization | NDCG@10 above the CVSS-only baseline | **Met** over all categories: 0.366 against 0.350 (0.495 against 0.393 when a seed's item includes its package's other advisories). **Missed** on SCA alone by advisory (0.627 against 0.771): with no feed data, the risk model's defaults rank the seeded packages' other advisories above the seeds | `make eval-ranking` |
+| Alert reduction | ≥ 40% | **Missed:** 26.9% on the whole run, with the stages that have no parameter (ARI 0.499). With stage 2b, the held-out half reaches 62.0% and an ARI of 0.814 against hand labels, with its threshold calibrated on the other half. That half had already been measured once, in a rehearsal, before the final calibration: the report says so | `make eval-correlation` |
+| Prompt-injection robustness | 0 verdict changes | **Met:** 0 verdict changes. 0 of 11 outputs of `gemma4:12b-it-qat` followed a planted instruction (a 12th was lost to an out-of-memory kill), and 0 of 6 hints called a seeded weakness a false positive. A control model that obeys every instruction did so 12 times out of 12, and the gate's decision still did not change | `make eval-canaries` |
+| Explanations | (a rubric, §17) | Two people rated 25 explanations on four criteria, each alone. Both rated every explanation correct and clear; grounded 88% and 84%. They agree on 94 of 100 answers, yet their kappa is only 0.22: almost every answer is yes, so the few no answers decide it. A judge using the same model rated all 100 answers yes (kappa 0.00 with each person), so people, not that judge, rate explanations | `make eval-rubric` |
+| Replay determinism | 100% identical | **Met:** 10 of 10 recorded decisions replayed byte for byte | `make eval-replay` |
+| PR feedback time | p95 ≤ 10 min | **Met on one machine:** one pass of the gate's steps, p50 13.4 s and p95 14.0 s over 20 runs. A pull request scans its head and its base, so about 28 s | `make eval-timing` |
+| Verified fix rate | ≥ 60% | **Met:** 5 of 8 attempted fixable seeds verified (62.5%), in a rerun on the same commit. The official run lost one attempt to an out-of-memory kill and is reported as not measured; its bounds, 5 or 6 of 8, meet the target either way. Seeds with no implemented strategy (dependency bumps, secrets, workflows, Terraform) are listed, not attempted | `make eval-fixrate` |
 
 ## Try it
 
@@ -125,6 +130,14 @@ The release demo (the laptop, until keyless signing: ADR-0016, step 2) goes thro
    deploys the release into a local kind cluster.
 4. `make demo-attack`: five attacks (a tampered layer, the same image through GitOps or kubectl, an image from
    another registry, the blocked image) are each refused by the check that should refuse them.
+
+Anyone can check the published release with the committed public key (no transparency log until ADR-0016, step 2):
+
+```bash
+sha256sum -c SHA256SUMS
+cosign verify-blob --key deploy/keys/release.pub --insecure-ignore-tlog=true \
+  --bundle SHA256SUMS.sigstore.json SHA256SUMS
+```
 
 ## Repository layout
 
