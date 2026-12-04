@@ -1,0 +1,53 @@
+{
+  "items": 25,
+  "judge": "gemma4:12b-it-qat",
+  "kappa": {
+    "hiba vs judge": {
+      "clear": null,
+      "correct": null,
+      "fix": 0.0,
+      "grounded": 0.0,
+      "pooled": 0.0
+    },
+    "hiba vs nourhane": {
+      "clear": null,
+      "correct": null,
+      "fix": 0.0,
+      "grounded": 0.1722,
+      "pooled": 0.2187
+    },
+    "nourhane vs judge": {
+      "clear": null,
+      "correct": null,
+      "fix": null,
+      "grounded": 0.0,
+      "pooled": 0.0
+    }
+  },
+  "pass_rate": {
+    "hiba": {
+      "clear": 1.0,
+      "correct": 1.0,
+      "fix": 0.96,
+      "grounded": 0.88
+    },
+    "judge": {
+      "clear": 1.0,
+      "correct": 1.0,
+      "fix": 1.0,
+      "grounded": 1.0
+    },
+    "nourhane": {
+      "clear": 1.0,
+      "correct": 1.0,
+      "fix": 1.0,
+      "grounded": 0.84
+    }
+  },
+  "rubric": {
+    "clear": "A developer who has not seen the scanner's output understands what to change and why.",
+    "correct": "The summary and the impact describe the weakness this finding is about (the right flaw in the right component), not another one.",
+    "fix": "Doing what fix_guidance says would remove this finding without breaking what the code is for.",
+    "grounded": "Every file, package, version, CWE, CVE and URL the explanation names is in what it was given (the finding, the code or the references shown): nothing is invented."
+  }
+}

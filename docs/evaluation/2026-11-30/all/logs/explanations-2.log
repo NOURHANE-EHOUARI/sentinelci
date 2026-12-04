@@ -1,0 +1,15 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/eval/explanations/run.py", line 415, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/eval/explanations/run.py", line 401, in main
+    judge(args.out, *_ollama(args.ollama))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/eval/explanations/run.py", line 235, in judge
+    answer = provider.complete(JUDGE_PROMPT, user, JudgeAnswer)
+  File "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/ai/src/sentinel_ai/providers/ollama.py", line 248, in complete
+    answer = self._request("/api/chat", payload, self.generation_timeout_s)
+  File "/tmp/claude-0/-home-user/e7e7e4db-eca0-5d84-a137-6eaf2326d310/scratchpad/run27/ai/src/sentinel_ai/providers/ollama.py", line 202, in _request
+    raise ProviderError(refused) from None
+sentinel_ai.providers.ollama.ProviderError: the model server refused /api/chat: HTTP 500

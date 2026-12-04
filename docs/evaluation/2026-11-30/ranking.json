@@ -1,0 +1,559 @@
+{
+  "all": {
+    "advisory": {
+      "cvss_baseline": {
+        "ndcg": 0.7329,
+        "ndcg_at_10": 0.3499,
+        "top": [
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-7rjr-3q55-vv33 in demo-shop/services/reports/pom.xml (1f2cc9308a7d)",
+            "places": "5-6",
+            "score": 90.0
+          },
+          {
+            "gain": 0,
+            "item": "trivy AWS-0104 in demo-shop/infra/terraform/network.tf (b7942cbbe3fe)",
+            "places": "5-6",
+            "score": 90.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-004",
+            "places": "7-8",
+            "score": 72.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-008",
+            "places": "7-8",
+            "score": 72.0
+          },
+          {
+            "gain": 0,
+            "item": "trivy KSV-0121 in demo-shop/infra/k8s/shop-api.yaml (285ff116e6d7)",
+            "places": "9-42",
+            "score": 70.0
+          },
+          {
+            "gain": 0,
+            "item": "trivy AWS-0087 in demo-shop/infra/terraform/storage.tf (29a3044abb34)",
+            "places": "9-42",
+            "score": 70.0
+          }
+        ]
+      },
+      "risk": {
+        "ndcg": 0.7254,
+        "ndcg_at_10": 0.3663,
+        "top": [
+          {
+            "gain": 0,
+            "item": "grype GHSA-7rjr-3q55-vv33 in demo-shop/services/reports/pom.xml (1f2cc9308a7d)",
+            "places": "1-3",
+            "score": 100.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1-3",
+            "score": 100.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "1-3",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "4",
+            "score": 96.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "5",
+            "score": 95.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-r5fr-rjxr-66jc in demo-shop/services/web/package-lock.json (3980a4219e59)",
+            "places": "6-15",
+            "score": 75.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-vfmq-68hx-4jfw in demo-shop/services/shop-api/requirements.txt (3b60a85a9ed0)",
+            "places": "6-15",
+            "score": 75.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-hh26-6xwr-ggv7 in demo-shop/services/reports/pom.xml (436fc94de68d)",
+            "places": "6-15",
+            "score": 75.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SECRET-001",
+            "places": "6-15",
+            "score": 75.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SECRET-002",
+            "places": "6-15",
+            "score": 75.0
+          }
+        ]
+      }
+    },
+    "findings": 99,
+    "package": {
+      "cvss_baseline": {
+        "ndcg": 0.7563,
+        "ndcg_at_10": 0.3928,
+        "top": [
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 0,
+            "item": "trivy AWS-0104 in demo-shop/infra/terraform/network.tf (b7942cbbe3fe)",
+            "places": "5",
+            "score": 90.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-004",
+            "places": "6-7",
+            "score": 72.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-008",
+            "places": "6-7",
+            "score": 72.0
+          },
+          {
+            "gain": 0,
+            "item": "trivy KSV-0121 in demo-shop/infra/k8s/shop-api.yaml (285ff116e6d7)",
+            "places": "8-37",
+            "score": 70.0
+          },
+          {
+            "gain": 0,
+            "item": "trivy AWS-0087 in demo-shop/infra/terraform/storage.tf (29a3044abb34)",
+            "places": "8-37",
+            "score": 70.0
+          },
+          {
+            "gain": 0,
+            "item": "zizmor unpinned-uses in demo-shop/examples/bad-workflows/pwn-request.yml (2b0333c83a06)",
+            "places": "8-37",
+            "score": 70.0
+          }
+        ]
+      },
+      "risk": {
+        "ndcg": 0.8082,
+        "ndcg_at_10": 0.4955,
+        "top": [
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1-2",
+            "score": 100.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "1-2",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "3",
+            "score": 96.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "4",
+            "score": 95.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-003",
+            "places": "5-12",
+            "score": 75.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-004",
+            "places": "5-12",
+            "score": 75.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-008",
+            "places": "5-12",
+            "score": 75.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SECRET-001",
+            "places": "5-12",
+            "score": 75.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SECRET-002",
+            "places": "5-12",
+            "score": 75.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SECRET-003",
+            "places": "5-12",
+            "score": 75.0
+          }
+        ]
+      }
+    },
+    "seeds": 32,
+    "seeds_detected": 32
+  },
+  "coverage": {
+    "findings": 99,
+    "scored": 99,
+    "with_cvss": 8,
+    "with_epss": 8,
+    "with_kev": 8
+  },
+  "inputs": {
+    "findings_sha256": {
+      "gitleaks": "c859f350147365e24e1f47c9e822daa192faef0315dd9c9e965687bc2530873a",
+      "grype": "d3f0c1bac5fc95f41c0002d3e4a2e22c9f7d869b493e8788aa9d9e0b2eac29f3",
+      "opengrep": "81d2228309f2a30e854017d62e079604f13b6d04c792fb357fc09d85e7bdae12",
+      "trivy": "5972a86d17fd2593ade46f19991a838dab2c1db4810db415e5f9f757d1905bae",
+      "zizmor": "6b91555e358307011ce2bb6c1459ae510052b628372f03bdc1aad14b7daedd71"
+    },
+    "ground_truth_sha256": "2c3ce1fb1878c123caac2d175f0002c90586bd2f013937579e7e1b43a1947494",
+    "risk_model_sha256": "4be62e7e8a3ba070689a462fe3ed5e9169c2bca6a488ad36e3157a6f77a36449",
+    "snapshot_sha256": "026150c2728aefe1da1cf9ad496edc7bce1d36a5df390db43c5d12f4039bf653"
+  },
+  "k": 10,
+  "not_measured": [
+    "GT-CONTAINER-001",
+    "GT-CONTAINER-002",
+    "GT-CONTAINER-003",
+    "GT-CONTAINER-004",
+    "GT-CONTAINER-005"
+  ],
+  "rubric": "demo-shop/ground-truth/README.md, Ranking relevance (grades fixed before any ranking)",
+  "sca_only": {
+    "advisory": {
+      "cvss_baseline": {
+        "ndcg": 0.8132,
+        "ndcg_at_10": 0.7708,
+        "top": [
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-7rjr-3q55-vv33 in demo-shop/services/reports/pom.xml (1f2cc9308a7d)",
+            "places": "5",
+            "score": 90.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-004",
+            "places": "6-7",
+            "score": 72.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-008",
+            "places": "6-7",
+            "score": 72.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-r5fr-rjxr-66jc in demo-shop/services/web/package-lock.json (3980a4219e59)",
+            "places": "8-12",
+            "score": 70.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-vfmq-68hx-4jfw in demo-shop/services/shop-api/requirements.txt (3b60a85a9ed0)",
+            "places": "8-12",
+            "score": 70.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-hh26-6xwr-ggv7 in demo-shop/services/reports/pom.xml (436fc94de68d)",
+            "places": "8-12",
+            "score": 70.0
+          }
+        ]
+      },
+      "risk": {
+        "ndcg": 0.7062,
+        "ndcg_at_10": 0.6274,
+        "top": [
+          {
+            "gain": 0,
+            "item": "grype GHSA-7rjr-3q55-vv33 in demo-shop/services/reports/pom.xml (1f2cc9308a7d)",
+            "places": "1-3",
+            "score": 100.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1-3",
+            "score": 100.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "1-3",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "4",
+            "score": 96.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "5",
+            "score": 95.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-r5fr-rjxr-66jc in demo-shop/services/web/package-lock.json (3980a4219e59)",
+            "places": "6-10",
+            "score": 75.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-vfmq-68hx-4jfw in demo-shop/services/shop-api/requirements.txt (3b60a85a9ed0)",
+            "places": "6-10",
+            "score": 75.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-hh26-6xwr-ggv7 in demo-shop/services/reports/pom.xml (436fc94de68d)",
+            "places": "6-10",
+            "score": 75.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-p6xc-xr62-6r2g in demo-shop/services/reports/pom.xml (f86013708c19)",
+            "places": "6-10",
+            "score": 75.0
+          },
+          {
+            "gain": 0,
+            "item": "grype GHSA-r5fr-rjxr-66jc in demo-shop/services/web/package-lock.json (feffb77f3e0c)",
+            "places": "6-10",
+            "score": 75.0
+          }
+        ]
+      }
+    },
+    "findings": 28,
+    "package": {
+      "cvss_baseline": {
+        "ndcg": 0.8283,
+        "ndcg_at_10": 0.8283,
+        "top": [
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "2-4",
+            "score": 98.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-004",
+            "places": "5-6",
+            "score": 72.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-008",
+            "places": "5-6",
+            "score": 72.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-003",
+            "places": "7",
+            "score": 70.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-002",
+            "places": "8",
+            "score": 61.0
+          }
+        ]
+      },
+      "risk": {
+        "ndcg": 0.8363,
+        "ndcg_at_10": 0.8363,
+        "top": [
+          {
+            "gain": 2,
+            "item": "GT-SCA-006",
+            "places": "1-2",
+            "score": 100.0
+          },
+          {
+            "gain": 2,
+            "item": "GT-SCA-007",
+            "places": "1-2",
+            "score": 100.0
+          },
+          {
+            "gain": 3,
+            "item": "GT-SCA-001",
+            "places": "3",
+            "score": 96.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-005",
+            "places": "4",
+            "score": 95.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-003",
+            "places": "5-7",
+            "score": 75.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-004",
+            "places": "5-7",
+            "score": 75.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-008",
+            "places": "5-7",
+            "score": 75.0
+          },
+          {
+            "gain": 1,
+            "item": "GT-SCA-002",
+            "places": "8",
+            "score": 45.0
+          }
+        ]
+      }
+    },
+    "seeds": 8,
+    "seeds_detected": 8
+  },
+  "scanners": {
+    "gitleaks": "8.30.1",
+    "grype": "0.121.0",
+    "opengrep": "1.33.1",
+    "trivy": "0.76.1",
+    "zizmor": "1.32.0"
+  }
+}

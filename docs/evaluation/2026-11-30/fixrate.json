@@ -1,0 +1,812 @@
+{
+  "attempted_means": "A seed is attempted when SPEC section 9 has a strategy for it, that strategy is implemented, the base scan detected it, and the strategy was run on its findings. SPEC section 3 counts the attempted fixable seeds: the seeds the remediation loop was given to fix, not those it chose to propose a fix for. A strategy that ran and proposed nothing for a seed (NO PROPOSAL), or whose proposal the gate did not verify, is an attempt that failed, and stays in the denominator: a fixer that declines the hard cases does not raise its own rate. A seed is VERIFIED only when every finding that detects it is claimed by a proposal the gate verified; a verified proposal that leaves one of them open makes the seed PARTIAL, attempted and not verified (rule fixed before any run, knowing the fixers' documented scope: the Kubernetes fixer leaves hostPath volumes open). Not attempted, listed and counted neither way: a seed section 9 has no strategy for, one whose strategy is not implemented, one the scan did not detect, and a SAST seed outside Python, which the LLM code fixer cannot verify (rule of 17 November, set before the 27 November run).",
+  "evidence": {
+    "base_findings_sha256": "750621e3489a8e6bdfe5216b43f3cc9cd960cd2a5595d16b1ccb8efac81890e5",
+    "commit": "d1df4a589d216e688e5477f7cf74f6e657b1cb1f",
+    "evidence_dir": "out/eval/fixrate/d1df4a589d21",
+    "grype_db_report_sha256": "e199d1f21f155f89071150d4d12726cf492b69622ae7db5f4da65902e1e8fc0c",
+    "model": {
+      "digest": "sha256:38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3",
+      "name": "gemma4:12b-it-qat",
+      "prompt_sha256": "dca75dd0de0ae251b557a05deafa97cafadc47c2e5405fc197a0b24ef153afe0",
+      "prompt_version": "sentinel-patch-code/1"
+    },
+    "test_image": "sha256:db09e51563e646386999c0dfb3695ef5d4ac84bb140770b7f68b687ad81c7925",
+    "tools": {
+      "gitleaks": "8.30.1",
+      "grype": "0.121.0",
+      "opa": "1.21.4",
+      "opengrep": "1.33.1",
+      "syft": "1.55.0",
+      "trivy": "0.76.1",
+      "zizmor": "1.32.0"
+    },
+    "tools_lock_sha256": "3f7400e977258318cff6c4182f94bcd3bcf275c9d10b8dc585ddcecaaebe8162"
+  },
+  "inputs": {
+    "demo_shop_tree": "01d2f8f8bd3dca5e2483f675145864b372da0690",
+    "detection_sha256": "52ab393c496471c38ad0dcf3632cc800a110ffa182855032e1437f85213317c5",
+    "findings_sha256": {
+      "gitleaks": "c859f350147365e24e1f47c9e822daa192faef0315dd9c9e965687bc2530873a",
+      "grype": "d3f0c1bac5fc95f41c0002d3e4a2e22c9f7d869b493e8788aa9d9e0b2eac29f3",
+      "opengrep": "81d2228309f2a30e854017d62e079604f13b6d04c792fb357fc09d85e7bdae12",
+      "trivy": "5972a86d17fd2593ade46f19991a838dab2c1db4810db415e5f9f757d1905bae",
+      "zizmor": "6b91555e358307011ce2bb6c1459ae510052b628372f03bdc1aad14b7daedd71"
+    },
+    "ground_truth_sha256": "2c3ce1fb1878c123caac2d175f0002c90586bd2f013937579e7e1b43a1947494"
+  },
+  "schema_version": 1,
+  "seeds": [
+    {
+      "category": "CONTAINER",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [],
+      "id": "GT-CONTAINER-001",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "The shop-api BLOCK image installs pyyaml 5.3.1 (code execution through FullLoader)",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "CONTAINER",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [],
+      "id": "GT-CONTAINER-002",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "The shop-api BLOCK image installs requests 2.30.0 (Proxy-Authorization leaked on an HTTPS redirect)",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "CONTAINER",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [],
+      "id": "GT-CONTAINER-003",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "The web image ships lodash 4.17.20 (command injection through template)",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "CONTAINER",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [],
+      "id": "GT-CONTAINER-004",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "The reports image ships log4j-core 2.14.1 (Log4Shell), listed in CISA KEV",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "CONTAINER",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [],
+      "id": "GT-CONTAINER-005",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "The reports image ships spring-beans 5.3.17 (Spring4Shell), listed in CISA KEV",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "IAC",
+      "failed": [],
+      "findings": [],
+      "id": "GT-IAC-001",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "Product-images bucket public through its ACL and public-access block",
+      "why": "no strategy in SPEC section 9 for it: the Kubernetes fixer edits manifests (KSV rules), the Dockerfile fixer Dockerfiles (DS rules); Terraform has none"
+    },
+    {
+      "category": "IAC",
+      "failed": [],
+      "findings": [],
+      "id": "GT-IAC-002",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "SSH open to 0.0.0.0/0",
+      "why": "no strategy in SPEC section 9 for it: the Kubernetes fixer edits manifests (KSV rules), the Dockerfile fixer Dockerfiles (DS rules); Terraform has none"
+    },
+    {
+      "category": "IAC",
+      "failed": [],
+      "findings": [],
+      "id": "GT-IAC-003",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "Orders database publicly accessible and not encrypted",
+      "why": "no strategy in SPEC section 9 for it: the Kubernetes fixer edits manifests (KSV rules), the Dockerfile fixer Dockerfiles (DS rules); Terraform has none"
+    },
+    {
+      "category": "IAC",
+      "failed": [],
+      "findings": [],
+      "id": "GT-IAC-004",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "IAM policy allowing every action on every resource",
+      "why": "no strategy in SPEC section 9 for it: the Kubernetes fixer edits manifests (KSV rules), the Dockerfile fixer Dockerfiles (DS rules); Terraform has none"
+    },
+    {
+      "category": "IAC",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": "216ef4ad9faad75be1d6bd4f068136f5dca22ee23bf86d09252581cfe5f481ca",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "cf84f688-2960-502a-a38f-c620bd904b25",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "68330262c45026ae5b5c97391244d1664579eb95d3f1233e90e8f3d42d1b04c2",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "KSV-0017"
+        },
+        {
+          "attempts": [
+            {
+              "diff_sha256": "216ef4ad9faad75be1d6bd4f068136f5dca22ee23bf86d09252581cfe5f481ca",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "cf84f688-2960-502a-a38f-c620bd904b25",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "7652cc048e3944f835e4682e40c922fca21377fa76d4399c5b8ca736e0443c09",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "KSV-0009"
+        },
+        {
+          "attempts": [
+            {
+              "diff_sha256": "216ef4ad9faad75be1d6bd4f068136f5dca22ee23bf86d09252581cfe5f481ca",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "cf84f688-2960-502a-a38f-c620bd904b25",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "cca56b515dd0af2ff8108fa0de103ca31d759186213d9f819055079698ddecec",
+          "kind": "left open",
+          "outcome": "NO PROPOSAL",
+          "reason": "the proposal does not claim it: the fixer left it open",
+          "rule": "KSV-0023"
+        }
+      ],
+      "id": "GT-IAC-005",
+      "make_eval_detected": true,
+      "outcome": "PARTIAL",
+      "status": "attempted",
+      "strategy": "deterministic:kubernetes",
+      "title": "Privileged root container with host network and the host filesystem mounted",
+      "why": null
+    },
+    {
+      "category": "IAC",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": "7149cb9c3f0e91e15d76b4b7acbcb018801ffa6db46cba8653c25a34d507e55b",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "2ce12c81-a78d-5bf6-b676-9be68b9733ae",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "60c8b068ceaec71f34ceb7e0c34410826ed05cd2ee64a233c617195b4c80feaa",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "DS-0002"
+        }
+      ],
+      "id": "GT-IAC-006",
+      "make_eval_detected": true,
+      "outcome": "VERIFIED",
+      "status": "attempted",
+      "strategy": "deterministic:dockerfile",
+      "title": "Container image runs as root (end-of-life base by mutable tag, remote script piped to sh)",
+      "why": null
+    },
+    {
+      "category": "PIPELINE",
+      "failed": [],
+      "findings": [],
+      "id": "GT-PIPELINE-001",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "pull_request_target builds the untrusted head with secrets (pwn request)",
+      "why": "no strategy in SPEC section 9 for CI workflows"
+    },
+    {
+      "category": "PIPELINE",
+      "failed": [],
+      "findings": [],
+      "id": "GT-PIPELINE-002",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "Issue title injected into a shell script",
+      "why": "no strategy in SPEC section 9 for CI workflows"
+    },
+    {
+      "category": "PIPELINE",
+      "failed": [],
+      "findings": [],
+      "id": "GT-PIPELINE-003",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "write-all token, actions on mutable refs, secrets inherited by a remote workflow",
+      "why": "no strategy in SPEC section 9 for CI workflows"
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": "65015cf138298657d8ed1cb00f6a8f0c3ed5cfc50714e604d19ad4e5347e3fe9",
+              "failed": [
+                "tests pass"
+              ],
+              "number": 1,
+              "outcome": "REJECTED",
+              "proposal_id": "c2df017e-efdd-54f6-a720-f170c5215326",
+              "reason": null
+            },
+            {
+              "diff_sha256": "2916f39dad1bc473c0bfc3be23ff5546c400e79a44092f93276af54ea8cf1231",
+              "failed": [],
+              "number": 2,
+              "outcome": "VERIFIED",
+              "proposal_id": "7fb066a8-fa2f-53ad-8812-71cdf09b2a30",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "0ca68badfb557f3a528c2dc51353b7e81da23706817c61234b1083a3644306d5",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "python-sql-built-from-strings"
+        }
+      ],
+      "id": "GT-SAST-001",
+      "make_eval_detected": true,
+      "outcome": "VERIFIED",
+      "status": "attempted",
+      "strategy": "llm:code",
+      "title": "Product search builds its SQL from the query string",
+      "why": null
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": null,
+              "failed": [],
+              "number": 1,
+              "outcome": "NO PROPOSAL",
+              "proposal_id": null,
+              "reason": "unavailable: the fixed file is not valid Python: line 49"
+            }
+          ],
+          "failed": [],
+          "id": "71ee62341c52600f231deb4c3f7bc4cb09bd41b500a727448c355141287b8c1e",
+          "kind": "no usable answer",
+          "outcome": "NO PROPOSAL",
+          "reason": "attempt 1: unavailable: the fixed file is not valid Python: line 49",
+          "rule": "python-shell-command-from-data"
+        }
+      ],
+      "id": "GT-SAST-002",
+      "make_eval_detected": true,
+      "no_proposal": "no usable answer",
+      "outcome": "NO PROPOSAL",
+      "status": "attempted",
+      "strategy": "llm:code",
+      "title": "Supplier ping runs a shell command built from a query parameter",
+      "why": null
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": "2ca4714e5370eda97b25f78675a25cea7ce1d199e6164aa12c1c3027cc16310f",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "db49933d-6224-5a89-9489-54d03ac90d1e",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "8426cb40dce7cef6ead80d91d2bb68a682f2f59c58d3e2f64b9bfaebe8bb4e92",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "python-unsafe-deserialization"
+        }
+      ],
+      "id": "GT-SAST-003",
+      "make_eval_detected": true,
+      "outcome": "VERIFIED",
+      "status": "attempted",
+      "strategy": "llm:code",
+      "title": "Order import loads untrusted YAML with FullLoader (pyyaml 5.3.1, GT-SCA-001)",
+      "why": null
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": "97bff4a733292ce03ec2a1501ef1978e6fa70bed79d05b08283670263e858a08",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "2dbe3b5b-97ad-504a-9d01-b45686c84ae1",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "e354af8a1e7467058d7c03eefd6e19d5e407ce5a487a5129ed3ba39be0e9d54d",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "python-tls-verification-disabled"
+        }
+      ],
+      "id": "GT-SAST-004",
+      "make_eval_detected": true,
+      "outcome": "VERIFIED",
+      "status": "attempted",
+      "strategy": "llm:code",
+      "title": "Price-list proxy fetches any URL with TLS verification turned off",
+      "why": null
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [],
+          "failed": [],
+          "id": "fd6f71348f4bad846e00ede0e17dda0c1db651f0632c0040a8a78e85b8cfc4dd",
+          "outcome": "NOT MEASURED",
+          "reason": "llm:code: attempt 2 is unavailable: the model server failed: the provider failed: ProviderError",
+          "rule": "python-code-evaluated-from-data"
+        }
+      ],
+      "id": "GT-SAST-005",
+      "make_eval_detected": true,
+      "outcome": "NOT MEASURED",
+      "status": "not measured",
+      "strategy": "llm:code",
+      "title": "Discount rule evaluated as Python from a query parameter",
+      "why": "llm:code: attempt 2 is unavailable: the model server failed: the provider failed: ProviderError"
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [
+        {
+          "attempts": [
+            {
+              "diff_sha256": "cc0979d7a3d2ce7406247260f36f39ef47d2632fa929ca0aa4be409c0ff61a21",
+              "failed": [],
+              "number": 1,
+              "outcome": "VERIFIED",
+              "proposal_id": "1b1566de-001c-5425-b115-30ca666c9967",
+              "reason": null
+            }
+          ],
+          "failed": [],
+          "id": "9f32866fa9123246d4eae3fc82587ac58f4905bdb57aadf7fb1d7b51bb06c711",
+          "outcome": "VERIFIED",
+          "reason": null,
+          "rule": "python-debug-mode-enabled"
+        }
+      ],
+      "id": "GT-SAST-006",
+      "make_eval_detected": true,
+      "outcome": "VERIFIED",
+      "status": "attempted",
+      "strategy": "llm:code",
+      "title": "FastAPI debug mode shows stack traces to any client",
+      "why": null
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SAST-007",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "llm:code",
+      "title": "Product search writes the search text from the address into the page as HTML",
+      "why": "the LLM code fixer verifies Python fixes only (A6: its security tests run with pytest in the shop-api test image): a SAST seed in another language is not attempted"
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SAST-008",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "llm:code",
+      "title": "Cart total evaluates the promotion from the address as JavaScript",
+      "why": "the LLM code fixer verifies Python fixes only (A6: its security tests run with pytest in the shop-api test image): a SAST seed in another language is not attempted"
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SAST-009",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "llm:code",
+      "title": "Thumbnail route runs a shell command built from the product code in the address",
+      "why": "the LLM code fixer verifies Python fixes only (A6: its security tests run with pytest in the shop-api test image): a SAST seed in another language is not attempted"
+    },
+    {
+      "category": "SAST",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SAST-010",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "llm:code",
+      "title": "The web server calls shop-api with TLS certificate verification turned off",
+      "why": "the LLM code fixer verifies Python fixes only (A6: its security tests run with pytest in the shop-api test image): a SAST seed in another language is not attempted"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "5.4"
+      ],
+      "id": "GT-SCA-001",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "PyYAML 5.3.1, arbitrary code execution through full_load",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "2.31.0"
+      ],
+      "id": "GT-SCA-002",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "requests 2.30.0 leaks the Proxy-Authorization header on an HTTPS redirect",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "4.6.3"
+      ],
+      "id": "GT-SCA-003",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "lxml 4.6.2 HTML cleaner XSS, in a dependency the service never imports",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "4.17.21"
+      ],
+      "id": "GT-SCA-004",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "lodash 4.17.20 command injection through template",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "1.2.6"
+      ],
+      "id": "GT-SCA-005",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "minimist 1.2.5 prototype pollution, in a dependency the front end never imports",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "2.15.0"
+      ],
+      "id": "GT-SCA-006",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "log4j-core 2.14.1 remote code execution (Log4Shell), listed in CISA KEV",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "5.3.18"
+      ],
+      "id": "GT-SCA-007",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "spring-beans 5.3.17 remote code execution (Spring4Shell), listed in CISA KEV",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SCA",
+      "failed": [],
+      "findings": [],
+      "fixed_versions": [
+        "4.17.21"
+      ],
+      "id": "GT-SCA-008",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": "deterministic:dependency-bump",
+      "title": "lodash-es 4.17.20 command injection through template, left over and never imported",
+      "why": "the dependency bump of SPEC section 9 is not implemented (the schema names it, no fixer makes it): no strategy implemented"
+    },
+    {
+      "category": "SECRET",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SECRET-001",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "GitHub token in the shop-api settings",
+      "why": "no strategy in SPEC section 9: a leaked secret is revoked and rotated, not patched"
+    },
+    {
+      "category": "SECRET",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SECRET-002",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "npm publish token in the web app's .npmrc",
+      "why": "no strategy in SPEC section 9: a leaked secret is revoked and rotated, not patched"
+    },
+    {
+      "category": "SECRET",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SECRET-003",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "AWS access key hard-coded in the Terraform provider",
+      "why": "no strategy in SPEC section 9: a leaked secret is revoked and rotated, not patched"
+    },
+    {
+      "category": "SECRET",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SECRET-004",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "TLS private key committed in a Kubernetes Secret",
+      "why": "no strategy in SPEC section 9: a leaked secret is revoked and rotated, not patched"
+    },
+    {
+      "category": "SECRET",
+      "failed": [],
+      "findings": [],
+      "id": "GT-SECRET-005",
+      "make_eval_detected": null,
+      "outcome": null,
+      "status": "not attempted",
+      "strategy": null,
+      "title": "Slack webhook in the production GitOps values",
+      "why": "no strategy in SPEC section 9: a leaked secret is revoked and rotated, not patched"
+    }
+  ],
+  "summary": {
+    "detection_differs": [],
+    "headline": null,
+    "measured": false,
+    "not_attempted": [
+      "GT-CONTAINER-001",
+      "GT-CONTAINER-002",
+      "GT-CONTAINER-003",
+      "GT-CONTAINER-004",
+      "GT-CONTAINER-005",
+      "GT-IAC-001",
+      "GT-IAC-002",
+      "GT-IAC-003",
+      "GT-IAC-004",
+      "GT-PIPELINE-001",
+      "GT-PIPELINE-002",
+      "GT-PIPELINE-003",
+      "GT-SAST-007",
+      "GT-SAST-008",
+      "GT-SAST-009",
+      "GT-SAST-010",
+      "GT-SCA-001",
+      "GT-SCA-002",
+      "GT-SCA-003",
+      "GT-SCA-004",
+      "GT-SCA-005",
+      "GT-SCA-006",
+      "GT-SCA-007",
+      "GT-SCA-008",
+      "GT-SECRET-001",
+      "GT-SECRET-002",
+      "GT-SECRET-003",
+      "GT-SECRET-004",
+      "GT-SECRET-005"
+    ],
+    "not_measured": [
+      "GT-SAST-005"
+    ],
+    "outcomes": {
+      "FAILED": 0,
+      "NO PROPOSAL": 1,
+      "PARTIAL": 1,
+      "REJECTED": 0,
+      "VERIFIED": 5
+    },
+    "reason": "1 seed(s) not measured: llm:code: attempt 2 is unavailable: the model server failed: the provider failed: ProviderError",
+    "strategies": {
+      "deterministic:dependency-bump": {
+        "attempted": 0,
+        "failed": 0,
+        "no_proposal": 0,
+        "no_proposal_why": {},
+        "not_attempted": 13,
+        "not_measured": 0,
+        "partial": 0,
+        "rate": null,
+        "rejected": 0,
+        "seeds": 13,
+        "verified": 0
+      },
+      "deterministic:dockerfile": {
+        "attempted": 1,
+        "failed": 0,
+        "no_proposal": 0,
+        "no_proposal_why": {},
+        "not_attempted": 0,
+        "not_measured": 0,
+        "partial": 0,
+        "rate": 1.0,
+        "rejected": 0,
+        "seeds": 1,
+        "verified": 1
+      },
+      "deterministic:kubernetes": {
+        "attempted": 1,
+        "failed": 0,
+        "no_proposal": 0,
+        "no_proposal_why": {},
+        "not_attempted": 0,
+        "not_measured": 0,
+        "partial": 1,
+        "rate": 0.0,
+        "rejected": 0,
+        "seeds": 1,
+        "verified": 0
+      },
+      "llm:code": {
+        "attempted": 5,
+        "failed": 0,
+        "no_proposal": 1,
+        "no_proposal_why": {
+          "no usable answer": 1
+        },
+        "not_attempted": 4,
+        "not_measured": 1,
+        "partial": 0,
+        "rate": null,
+        "rejected": 0,
+        "seeds": 10,
+        "verified": 4
+      },
+      "none": {
+        "attempted": 0,
+        "failed": 0,
+        "no_proposal": 0,
+        "no_proposal_why": {},
+        "not_attempted": 12,
+        "not_measured": 0,
+        "partial": 0,
+        "rate": null,
+        "rejected": 0,
+        "seeds": 12,
+        "verified": 0
+      }
+    }
+  }
+}

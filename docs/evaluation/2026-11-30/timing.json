@@ -1,0 +1,66 @@
+{
+  "runs": 20,
+  "steps": {
+    "gitleaks": {
+      "p50": 1.127,
+      "p95": 1.227,
+      "min": 1.047,
+      "max": 1.23
+    },
+    "trivy": {
+      "p50": 3.032,
+      "p95": 3.244,
+      "min": 2.902,
+      "max": 3.254
+    },
+    "zizmor": {
+      "p50": 0.419,
+      "p95": 0.445,
+      "min": 0.391,
+      "max": 0.477
+    },
+    "opengrep": {
+      "p50": 2.906,
+      "p95": 3.108,
+      "min": 2.773,
+      "max": 3.155
+    },
+    "grype": {
+      "p50": 5.44,
+      "p95": 5.8,
+      "min": 5.307,
+      "max": 6.444
+    },
+    "evaluate": {
+      "p50": 0.399,
+      "p95": 0.434,
+      "min": 0.361,
+      "max": 0.451
+    }
+  },
+  "total": {
+    "p50": 13.42,
+    "p95": 13.992,
+    "min": 12.93,
+    "max": 14.473
+  },
+  "first_run_seconds": 14.472793480999826,
+  "target": {
+    "p95_seconds": 600,
+    "passes_per_pull_request": 2,
+    "pull_request_p95_estimate": 27.984,
+    "met_here": true
+  },
+  "versions": {
+    "gitleaks": "8.30.1",
+    "grype": "0.121.0",
+    "opengrep": "1.33.1",
+    "trivy": "0.76.1",
+    "zizmor": "1.32.0"
+  },
+  "environment": {
+    "platform": "linux-x86_64",
+    "python": "3.13.18",
+    "cpus": 4
+  }
+}

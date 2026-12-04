@@ -1,0 +1,194 @@
+{
+  "embedding_model": "qwen3-embedding:0.6b (sha256:ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d)",
+  "inputs": {
+    "correlator_version": "0.1.1",
+    "findings_sha256": {
+      "gitleaks": "c859f350147365e24e1f47c9e822daa192faef0315dd9c9e965687bc2530873a",
+      "grype": "d3f0c1bac5fc95f41c0002d3e4a2e22c9f7d869b493e8788aa9d9e0b2eac29f3",
+      "opengrep": "81d2228309f2a30e854017d62e079604f13b6d04c792fb357fc09d85e7bdae12",
+      "trivy": "5972a86d17fd2593ade46f19991a838dab2c1db4810db415e5f9f757d1905bae",
+      "zizmor": "6b91555e358307011ce2bb6c1459ae510052b628372f03bdc1aad14b7daedd71"
+    },
+    "ground_truth_sha256": "2c3ce1fb1878c123caac2d175f0002c90586bd2f013937579e7e1b43a1947494",
+    "root_causes_sha256": "2b8c11b132d13e9ebd880852e3b752ef99afc8cc01dc1218bfe1c06179dc569f",
+    "split_sha256": "52aaa2316dcc3e70543ecaa54525eef95f7c818b0a1d4c0c8fd2f658bb209107",
+    "threshold_sha256": "4a3b432bb3d88c1b3abfe3c10f7fdfd43267af609b71cd37f50686f37ea66595"
+  },
+  "test": {
+    "configurations": {
+      "dedup": {
+        "alert_reduction": 0.08,
+        "alerts": 50,
+        "ari": 0.0,
+        "configuration": "dedup",
+        "groups": 46,
+        "threshold": null,
+        "unlabelled": 1
+      },
+      "dedup+embedding": {
+        "alert_reduction": 0.58,
+        "alerts": 50,
+        "ari": 0.646953,
+        "configuration": "dedup+embedding",
+        "groups": 21,
+        "threshold": 0.75,
+        "unlabelled": 1
+      },
+      "dedup+structural": {
+        "alert_reduction": 0.42,
+        "alerts": 50,
+        "ari": 0.795324,
+        "configuration": "dedup+structural",
+        "groups": 29,
+        "threshold": null,
+        "unlabelled": 1
+      },
+      "dedup+structural+embedding": {
+        "alert_reduction": 0.62,
+        "alerts": 50,
+        "ari": 0.813916,
+        "configuration": "dedup+structural+embedding",
+        "groups": 19,
+        "threshold": 0.75,
+        "unlabelled": 1
+      }
+    },
+    "findings": 46,
+    "labelled": 45,
+    "reported_places": 50,
+    "root_causes": 26,
+    "same_root_pairs": 52,
+    "sca_findings": 20,
+    "sensitivity": [
+      {
+        "alert_reduction": 0.86,
+        "ari": 0.284534,
+        "threshold": 0.5
+      },
+      {
+        "alert_reduction": 0.84,
+        "ari": 0.468177,
+        "threshold": 0.55
+      },
+      {
+        "alert_reduction": 0.8,
+        "ari": 0.516444,
+        "threshold": 0.6
+      },
+      {
+        "alert_reduction": 0.72,
+        "ari": 0.754515,
+        "threshold": 0.65
+      },
+      {
+        "alert_reduction": 0.68,
+        "ari": 0.779953,
+        "threshold": 0.7
+      },
+      {
+        "alert_reduction": 0.62,
+        "ari": 0.813916,
+        "threshold": 0.75
+      },
+      {
+        "alert_reduction": 0.6,
+        "ari": 0.82102,
+        "threshold": 0.8
+      },
+      {
+        "alert_reduction": 0.56,
+        "ari": 0.835557,
+        "threshold": 0.85
+      },
+      {
+        "alert_reduction": 0.5,
+        "ari": 0.791235,
+        "threshold": 0.9
+      },
+      {
+        "alert_reduction": 0.48,
+        "ari": 0.780374,
+        "threshold": 0.95
+      }
+    ],
+    "without_sca": {
+      "dedup": {
+        "ari": 0.0,
+        "groups": 26,
+        "labelled": 25,
+        "root_causes": 22,
+        "same_root_pairs": 6
+      },
+      "dedup+embedding": {
+        "ari": 0.657534,
+        "groups": 16,
+        "labelled": 25,
+        "root_causes": 22,
+        "same_root_pairs": 6
+      },
+      "dedup+structural": {
+        "ari": 0.0,
+        "groups": 26,
+        "labelled": 25,
+        "root_causes": 22,
+        "same_root_pairs": 6
+      },
+      "dedup+structural+embedding": {
+        "ari": 0.657534,
+        "groups": 16,
+        "labelled": 25,
+        "root_causes": 22,
+        "same_root_pairs": 6
+      }
+    }
+  },
+  "threshold": {
+    "at_grid_edge": false,
+    "source": "threshold.json, calibrated on the calibration half",
+    "value": 0.75
+  },
+  "whole_run": {
+    "configurations": {
+      "dedup": {
+        "alert_reduction": 0.048077,
+        "alerts": 104,
+        "ari": 0.0,
+        "configuration": "dedup",
+        "groups": 99,
+        "threshold": null,
+        "unlabelled": 1
+      },
+      "dedup+structural": {
+        "alert_reduction": 0.269231,
+        "alerts": 104,
+        "ari": 0.498877,
+        "configuration": "dedup+structural",
+        "groups": 76,
+        "threshold": null,
+        "unlabelled": 1
+      }
+    },
+    "findings": 99,
+    "labelled": 98,
+    "reported_places": 104,
+    "root_causes": 53,
+    "same_root_pairs": 148,
+    "sca_findings": 28,
+    "without_sca": {
+      "dedup": {
+        "ari": 0.0,
+        "groups": 71,
+        "labelled": 70,
+        "root_causes": 45,
+        "same_root_pairs": 95
+      },
+      "dedup+structural": {
+        "ari": 0.058958,
+        "groups": 69,
+        "labelled": 70,
+        "root_causes": 45,
+        "same_root_pairs": 95
+      }
+    }
+  }
+}
