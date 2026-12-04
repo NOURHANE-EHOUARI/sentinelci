@@ -480,3 +480,117 @@ waivers:
     owner: "@NOURHANE-EHOUARI"
     justification: "Open in Debian: trixie is still vulnerable (OpenSSL advisory of 10 November). The official image's rebuilt digest sha256:5b5fe805 of 29 November still carries it (pinned Grype). Renewed once, through v1.0.0; remove it at the first digest with the fix."
     expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-40558-perl-base
+    vulnerability: CVE-2026-40558
+    purl: "pkg:deb/debian/perl-base"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). perl-base is in the official base image; shop-api does not run Perl. First found by the shop-api release of 4 December on the pinned base, after the 29 November scan. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-84786-libssl3t64
+    vulnerability: CVE-2026-84786
+    purl: "pkg:deb/debian/libssl3t64"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-84786-openssl
+    vulnerability: CVE-2026-84786
+    purl: "pkg:deb/debian/openssl"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-84786-openssl-provider-legacy
+    vulnerability: CVE-2026-84786
+    purl: "pkg:deb/debian/openssl-provider-legacy"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-107493-libssl3t64
+    vulnerability: CVE-2026-107493
+    purl: "pkg:deb/debian/libssl3t64"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-107493-openssl
+    vulnerability: CVE-2026-107493
+    purl: "pkg:deb/debian/openssl"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-107493-openssl-provider-legacy
+    vulnerability: CVE-2026-107493
+    purl: "pkg:deb/debian/openssl-provider-legacy"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-107494-libssl3t64
+    vulnerability: CVE-2026-107494
+    purl: "pkg:deb/debian/libssl3t64"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-107494-openssl
+    vulnerability: CVE-2026-107494
+    purl: "pkg:deb/debian/openssl"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-107494-openssl-provider-legacy
+    vulnerability: CVE-2026-107494
+    purl: "pkg:deb/debian/openssl-provider-legacy"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-120666-libssl3t64
+    vulnerability: CVE-2026-120666
+    purl: "pkg:deb/debian/libssl3t64"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-120666-openssl
+    vulnerability: CVE-2026-120666
+    purl: "pkg:deb/debian/openssl"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-120666-openssl-provider-legacy
+    vulnerability: CVE-2026-120666
+    purl: "pkg:deb/debian/openssl-provider-legacy"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-121482-libssl3t64
+    vulnerability: CVE-2026-121482
+    purl: "pkg:deb/debian/libssl3t64"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-121482-openssl
+    vulnerability: CVE-2026-121482
+    purl: "pkg:deb/debian/openssl"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-121482-openssl-provider-legacy
+    vulnerability: CVE-2026-121482
+    purl: "pkg:deb/debian/openssl-provider-legacy"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-124709-libssl3t64
+    vulnerability: CVE-2026-124709
+    purl: "pkg:deb/debian/libssl3t64"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-124709-openssl
+    vulnerability: CVE-2026-124709
+    purl: "pkg:deb/debian/openssl"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
+  - id: base-CVE-2026-124709-openssl-provider-legacy
+    vulnerability: CVE-2026-124709
+    purl: "pkg:deb/debian/openssl-provider-legacy"
+    owner: "@NOURHANE-EHOUARI"
+    justification: "Open in Debian: no fixed version for trixie in the pinned Grype's database (v6.1.10, built 4 December). First found by the shop-api release of 4 December on the pinned base, after the 29 November scan; same base and same expiry as the 15 OpenSSL waivers. Remove it at the first digest with the fix."
+    expires_at: "2026-12-13T18:00:00Z"
