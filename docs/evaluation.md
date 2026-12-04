@@ -224,7 +224,8 @@ make eval-correlation                     # with the committed threshold.json; n
 - **The test half was seen before the final calibration.** The 17 November rehearsal
   ([Rehearsal](#rehearsal-17-november)), on a local calibration, measured it at ARI 0.814 and 62.0%, the same
   numbers as this run. The final calibration (#181, 24 November) read the calibration half only and gave 0.75
-  again, so the threshold this run used is the one chosen before any test-half number was seen. The 15 November
+  again, the value committed on 15 November (`e54cb26`, `eval/correlation/threshold.json`), two days before the
+  rehearsal. So the threshold this run used is the one chosen before any test-half number was seen. The 15 November
   test-half numbers were on other halves and other inputs: the change above compares different inputs, not two
   correlators.
 - **Small samples:** without SCA, the test half has 6 same-root pairs, so its ARI mostly measures whether those
