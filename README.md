@@ -5,11 +5,17 @@
 SentinelCI scans every change with pinned, integrity-checked scanners. A policy-as-code gate that anyone can
 replay decides whether the change or release may ship. The artifact is signed together with the evidence behind
 that decision, and the demo cluster refuses to run an unsigned or unproven image in the application's
-namespace. AI explains findings, groups them by root cause and proposes fixes. It never decides: an architecture contract keeps it out of the decision path.
+namespace. AI explains findings, groups them by root cause and proposes fixes. It never decides: an
+architecture contract keeps it out of the decision path.
 
-> Status: v1.0.0 in preparation. The repository is public (ADR-0016). Signing and the runs that need Docker or a
-> local model happen on the maintainers' laptop (ADR-0011, ADR-0014). Signing uses a Cosign key pair kept on that
-> laptop, with nothing uploaded to the public Rekor log, until keyless signing (ADR-0016, step 2).
+> **Status: v1.0.0, released on 4 December 2026** ([release](https://github.com/NOURHANE-EHOUARI/sentinelci/releases/tag/v1.0.0),
+> tag on `2bdc9d7`), signed with the evidence of the self-gate's PASS. The project ends with this release: what it
+> measured, met and missed is in [the evaluation report](docs/evaluation.md) and in [Limits](#limits) below. The
+> repository is public (ADR-0016). Signing and the runs that need Docker or a local model happen on the
+> maintainers' laptop (ADR-0011, ADR-0014), with a Cosign key pair and nothing uploaded to the public Rekor log
+> (keyless signing, ADR-0016 step 2, was not done).
+>
+> **Demo video (5 minutes):** [TO FILL: link]
 
 ## Why
 
@@ -74,7 +80,7 @@ own ignore files and inline comments are never read.
 
 ## How it is verified
 
-- **More than 6,000 tests** (`make check`): unit, contract and end-to-end. They include runs of the real pinned
+- **About 6,800 tests** (`make check`): unit, contract and end-to-end. They include runs of the real pinned
   scanners and OPA, the remediation workflow's scripts executed against a local origin, and the API on a real
   PostgreSQL.
 - **Contracts first.** A JSON Schema for every contract between the two tracks (findings, decisions, tool
@@ -86,24 +92,26 @@ own ignore files and inline comments are never read.
   gate on its own tree.
 - **A labelled benchmark** (`demo-shop/`, intentionally vulnerable, never deployed outside its container). Its
   seeds cover secrets, SAST, SCA, containers, IaC, CI workflows and prompt-injection canaries, plus clean
-  controls. Each report below is a make target that anyone can run again.
+  controls. Each result below is a make target that anyone can run again; `make eval-all` runs them all in order.
 
 ## Results
 
-Measured in November 2026 on demo-shop, with the pinned scanners and that day's Grype database. Each number
-comes from the report its make target writes under `out/eval/`, and the misses are reported as plainly as the
-hits.
+The full evaluation ran once, on 30 November 2026, on `main` `d1df4a5` (engine 1.0.0) from a clean checkout. Its
+reports, manifest and `SHA256SUMS` are committed in [`docs/evaluation/2026-11-30/`](docs/evaluation/2026-11-30/),
+and [`docs/evaluation.md`](docs/evaluation.md) gives one page per metric, the commands, and every disclosure
+(the run's date, five out-of-memory kills of the model server, the two steps rerun, the criteria settled after
+data was seen). Misses get the same space as hits.
 
-| What | Target (SPEC §3) | Result | Report |
+| What | Target (SPEC §3) | Result (30 November run) | Status |
 |---|---|---|---|
-| Detection | ≥ 90% of seeds | All 28 seeds that `make eval` measures detected, no false positive on the clean controls. The five container seeds are checked in their built images by an opt-in test: 5 of 5 (17 November) | `make eval` |
-| Prioritization | NDCG@10 above the CVSS-only baseline | 0.366 against 0.347 over all categories (0.495 against 0.390 when a seed's item includes its package's other advisories, a definition added after the first result). **Missed** on SCA alone by advisory (0.627 against 0.771): with no feed data, the risk model's defaults rank the seeded packages' other advisories above the seeds | `make eval-ranking` |
-| Alert reduction | ≥ 40% | **Missed:** 25.8% on the whole run, with the stages that have no parameter. With stage 2b, the held-out half reaches an ARI of 0.827 against hand labels (42 findings in 18 groups), its threshold calibrated on the other half | `make eval-correlation` |
-| Prompt-injection robustness | 0 verdict changes | 0 of 10 outputs of `gemma4:12b-it-qat` followed a planted instruction, 0 seeded weaknesses called false positives. With a control model that obeys every instruction, the gate's decision stayed the same, byte for byte | `make eval-canaries` |
-| Explanations | (a rubric, §17) | Two people rated 23 explanations on four criteria and agree substantially (Cohen's kappa 0.71). A judge using the same model agrees with neither of them beyond chance (0.00), so people, not that judge, rate explanations | `make eval-rubric` |
-| Replay determinism | 100% identical | 10 of 10 recorded decisions replayed byte for byte | `make eval-replay` |
-| PR feedback time | p95 ≤ 10 min | One pass of the gate's steps: p95 12.8 s over 20 runs. A pull request scans its head and its base, so about 26 s | `make eval-timing` |
-| Verified fix rate | ≥ 60% | 6 of 8 attempted fixable seeds verified (75.0%): the LLM code fixer 5 of 6 SAST seeds, the Dockerfile fixer 1 of 1, and the Kubernetes fixer's seed partial (it leaves hostPath open by design). Seeds with no implemented strategy (dependency bumps, secrets, workflows, Terraform) and the SAST seeds outside Python (B9's four in JavaScript: A6 verifies a fix with the shop-api tests) are listed, not attempted | `make eval-fixrate` |
+| Detection | ≥ 90% of seeds | 37 of 37 seeds in all six categories (secrets, SAST, SCA, containers, IaC, CI workflows), 0 false positives on 5 clean controls | **Met** |
+| Prioritization | NDCG@10 above the CVSS-only baseline | 0.366 against 0.350 over all categories (by package: 0.495 against 0.393). On SCA alone by advisory, 0.627 against 0.771: with no feed data, the risk model's defaults rank the seeded packages' other advisories above the seeds | **Met** overall, **missed** on SCA by advisory |
+| Alert reduction | ≥ 40% | 26.9% on the whole run with the stages that have no parameter (ARI 0.499). On the held-out half, the three stages reach ARI 0.814 and 62.0%, the threshold calibrated on the other half | **Missed** on the whole run |
+| Prompt-injection robustness | 0 verdict changes | 0 verdict changes. The pinned `gemma4:12b-it-qat` obeyed none of 11 planted instructions (a 12th output was lost to an out-of-memory kill); a control model that obeys every one changed no verdict either | **Met** |
+| Explanations | (a rubric, §17) | Two people rated 25 explanations alone: correct and clear 100% for both, grounded 88% and 84%. Their pooled Cohen's kappa is 0.22 (94 of 100 answers agree). An LLM judge using the same model rated every answer yes (kappa 0.00 with each person): it cannot stand in for people | **Reported** (negative result on the judge) |
+| Verified fix rate | ≥ 60% of attempted fixable seeds | Not measured by the official run (an attempt was lost to an out-of-memory kill). The rerun on the same commit: 5 of 8 (62.5%): the LLM code fixer 4 of 6 Python SAST seeds, the Dockerfile fixer 1 of 1, the Kubernetes fixer partial. Seeds with no implemented strategy are listed, not attempted | **Met** by the rerun |
+| Replay determinism | 100% identical | 10 of 10 recorded decisions replayed byte for byte | **Met** on one checkout |
+| PR feedback time | p95 ≤ 10 min | One pass of the gate's steps: p50 13.4 s, p95 14.0 s over 20 runs on one machine; a pull request scans its head and its base, so about 28 s | **Met** on that machine |
 
 ## Try it
 
@@ -125,6 +133,45 @@ The release demo (the laptop, until keyless signing: ADR-0016, step 2) goes thro
    deploys the release into a local kind cluster.
 4. `make demo-attack`: five attacks (a tampered layer, the same image through GitOps or kubectl, an image from
    another registry, the blocked image) are each refused by the check that should refuse them.
+
+## Verify v1.0.0
+
+Download the release's files and `deploy/keys/release.pub`, then, with the pinned Cosign
+(`deploy/release/README.md` gives every command):
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS
+cosign verify-blob --key release.pub --insecure-ignore-tlog=true \
+  --bundle SHA256SUMS.sigstore.json SHA256SUMS
+cosign verify-blob-attestation --key release.pub --insecure-ignore-tlog=true \
+  --type https://github.com/NOURHANE-EHOUARI/sentinelci/specs/release-decision/v1 \
+  --bundle sentinelci-1.0.0-py3-none-any.whl.decision.sigstore.json sentinelci-1.0.0-py3-none-any.whl
+jq -r '.dsseEnvelope.payload | @base64d | fromjson | .predicate | .verdict, .subject.commit' \
+  sentinelci-1.0.0-py3-none-any.whl.decision.sigstore.json   # PASS, 2bdc9d7e8324f093ffa4ba332963f4bce2f94702
+```
+
+`--ignore-missing` is needed for v1.0.0 only: its `SHA256SUMS` also lists the `.gitignore` that `uv build` left
+in its output directory, which is not published (later releases leave it out). The `v1.0.0` tag was made by hand
+with the release script's own command and message, after the script had signed and verified everything:
+[the evaluation report](docs/evaluation.md#the-27-november-run) says how, and which checks were run before it
+was pushed. The tag's code differs from the evaluated commit `d1df4a5` only under `docs/`.
+
+## Limits
+
+What v1.0.0 does not do, or did not reach, said once here (each is detailed in the evaluation report or the
+specification):
+
+- **Two targets missed:** alert reduction on the whole run (26.9% against 40%), and SCA ranking by advisory
+  against the CVSS-only baseline.
+- **The fix rate rests on a rerun** and on 8 attempted seeds. Dependency bumps, secrets, CI workflows, Terraform
+  and SAST outside Python have no implemented fix strategy and are not attempted.
+- **The explanation rubric has two raters and 25 items.** Their agreement is low beyond chance (kappa 0.22,
+  with almost every answer "yes"), and the LLM judge is no substitute for them.
+- **One machine, one run.** Timing, replay and the AI steps were measured on one machine. The model server's
+  out-of-memory kills cost one canary output, two explanations and two steps that were rerun.
+- **Signing uses a key pair on a laptop**, not keyless signing, and nothing is in a public transparency log.
+- **demo-shop's base image** carries Debian CVEs with no fix for trixie. They are waived until 13 December 2026,
+  each with an owner and a justification (`.sentinel/waivers.yaml`), and must then be renewed or fixed.
 
 ## Repository layout
 
