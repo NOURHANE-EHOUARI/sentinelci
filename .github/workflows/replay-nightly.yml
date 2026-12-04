@@ -51,18 +51,37 @@ jobs:
           uv run sentinel tools install opa --dest "$RUNNER_TEMP/sentinel-tools"
           echo "SENTINEL_OPA=$RUNNER_TEMP/sentinel-tools/bin/opa" >> "$GITHUB_ENV"
 
+      # The corpus artifact is kept 14 days. If the last successful night is older, its corpus has expired: there is
+      # nothing left to compare, so the step says so (a warning and the summary) and the night goes on to record a
+      # new corpus. Without this, every night failed at the download and never recorded one, so the job could not
+      # recover (from 25 November). As in the release step below, only a missing or expired artifact is a
+      # skip; an API error fails the night.
       - name: Find the previous corpus
         id: previous
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          run_id=$(gh api "repos/$REPO/actions/workflows/replay-nightly.yml/runs?branch=main&status=success&per_page=1" \
-            --jq '.workflow_runs[0].id // empty')
-          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          if [ -z "$run_id" ]; then
+          set -uo pipefail
+          last=$(gh api "repos/$REPO/actions/workflows/replay-nightly.yml/runs?branch=main&status=success&per_page=1" \
+            --jq '.workflow_runs[0] | select(. != null) | "\(.id) \(.created_at)"') || exit 1
+          run_id=""
+          if [ -z "$last" ]; then
             echo "No successful nightly yet: nothing to replay from a previous night." >> "$GITHUB_STEP_SUMMARY"
+          else
+            read -r last_id last_at <<< "$last"
+            available=$(gh api "repos/$REPO/actions/runs/$last_id/artifacts?name=replay-corpus" \
+              --jq '[.artifacts[] | select(.expired == false)] | length') || exit 1
+            if [ "$available" = 0 ]; then
+              message="The last successful nightly (run $last_id, $last_at) has no unexpired replay-corpus artifact"
+              message="$message (kept 14 days): no previous night's decision is replayed tonight."
+              echo "::warning title=No previous corpus::$message"
+              echo "$message" >> "$GITHUB_STEP_SUMMARY"
+            else
+              run_id=$last_id
+            fi
           fi
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
 
       - name: Download the previous corpus
         if: steps.previous.outputs.run_id != ''
