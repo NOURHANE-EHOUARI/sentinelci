@@ -134,7 +134,7 @@ The release demo (the laptop, until keyless signing: ADR-0016, step 2) goes thro
 Anyone can check the published release with the committed public key (no transparency log until ADR-0016, step 2):
 
 ```bash
-sha256sum -c SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS   # v1.0.0's list also names an unpublished .gitignore
 cosign verify-blob --key deploy/keys/release.pub --insecure-ignore-tlog=true \
   --bundle SHA256SUMS.sigstore.json SHA256SUMS
 ```

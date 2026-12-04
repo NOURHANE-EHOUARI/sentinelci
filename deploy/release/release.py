@@ -1236,6 +1236,18 @@ def package_versions(source: Path) -> dict[str, str]:
     return versions
 
 
+def check_tagger(run: Runner) -> None:
+    """The tag is the release's last step, after every signature: git must know who makes it before the key
+    is opened, or a signed and verified release ends untagged (v1.0.0, 4 December: no user.name there)."""
+    ident = run(["git", "var", "GIT_COMMITTER_IDENT"], check=False)
+    if ident.returncode != 0 or not ident.stdout.strip():
+        last = ((ident.stderr or "").strip().splitlines() or ["no identity"])[-1]
+        raise ReleaseError(
+            f"git cannot name who makes the tag ({last}): "
+            "set user.name and user.email with `git config` first"
+        )
+
+
 def check_tag_is_new(tag: str, run: Runner) -> None:
     """A version is released once: its tag exists neither here nor on origin."""
     if run(["git", "rev-parse", "--quiet", "--verify", f"refs/tags/{tag}"], check=False).returncode == 0:
@@ -1285,8 +1297,13 @@ def build_artifacts(
         "git", "archive", "--format=tar.gz", f"--prefix=sentinelci-policies-{version}/", f"--output={bundle}",
         commit, "--", *POLICY_BUNDLE,
     ])  # fmt: skip
-    built = sorted(path for path in dist.iterdir() if path.is_file())
+    # `uv build` leaves a `.gitignore` in its output directory: it is not an artifact, so it is neither summed
+    # nor signed (v1.0.0 listed it in SHA256SUMS). Anything else that is not a wheel or a tarball is refused.
+    built = sorted(path for path in dist.iterdir() if path.is_file() and path.name != ".gitignore")
     names = [path.name for path in built]
+    unexpected = [name for name in names if not name.endswith((".whl", ".tar.gz"))]
+    if unexpected:
+        raise ReleaseError(f"the build left files that are no artifact: {', '.join(unexpected)}")
     for package in PACKAGES:
         stem = package.replace("-", "_")
         if not any(n.startswith(f"{stem}-{version}-") and n.endswith(".whl") for n in names) or (
@@ -1413,6 +1430,7 @@ class SentinelRelease:
         pipe = pipeline_preconditions(run, fetch=self.fetch, environ=self.environ, named=self.pipeline)
         commit = pipe.target
         check_tag_is_new(tag, run)
+        check_tagger(run)
         if final.exists():
             raise ReleaseError(f"{final} exists: a version is released once")
         check_key_files(self.key, public_key)
