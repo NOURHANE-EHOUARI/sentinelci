@@ -48,6 +48,7 @@ class FakeTools:
 
     def __init__(self, recorder: Recorder, *, reproducible: bool = True, trusted: bool = True) -> None:
         self.reproducible, self.trusted, self.builds = reproducible, trusted, 0
+        self.extra: list[str] = []
         recorder.fakes.update({
             "uv --directory": self.build,
             "uv --version": lambda call: done(UV + "\n"),
@@ -68,6 +69,9 @@ class FakeTools:
         salt = "" if self.reproducible else str(self.builds)
         (out / f"{stem}-{VERSION}-py3-none-any.whl").write_text(f"wheel {package}{salt}")
         (out / f"{stem}-{VERSION}.tar.gz").write_text(f"sdist {package}{salt}")
+        (out / ".gitignore").write_text("*\n")  # as `uv build` leaves in its output directory
+        for name in self.extra:
+            (out / name).write_text("not an artifact")
         return done()
 
     def write_bundle(self, call: Call) -> Any:
@@ -127,6 +131,7 @@ def test_a_release_the_self_gate_lets_through_is_built_signed_verified_and_tagge
         for suffix in (".sigstore.json", ".provenance.sigstore.json", ".decision.sigstore.json"):
             assert (final / f"{name}{suffix}").is_file(), name + suffix
     assert (final / "SHA256SUMS.sigstore.json").is_file()
+    assert not list(final.glob(".gitignore.*")), "uv's .gitignore is no artifact"
     assert (final / "decision.v1.json").is_file() and (final / "evidence").is_dir()
     assert tags(repo) == [f"v{VERSION}"]
     message = git(repo, "tag", "--list", "--format=%(contents)", f"v{VERSION}")
@@ -323,6 +328,31 @@ def test_an_existing_release_directory_is_refused_before_the_password(repo: Path
     with pytest.raises(release.ReleaseError, match="a version is released once"):
         made()
     assert asked == [] and not recorder.named("sentinel")
+
+
+def test_a_tag_git_cannot_name_a_tagger_for_is_refused_before_the_password(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """v1.0.0, 4 December: everything was signed and verified, then `git tag` failed on an empty user.name."""
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "")
+    recorder, _, _ = setup(repo)
+    asked: list[str] = []
+    made = make_release(
+        repo, tmp_path, recorder, ask_password=lambda prompt: asked.append(prompt) or PASSWORD
+    )
+    with pytest.raises(release.ReleaseError, match="who makes the tag"):
+        made()
+    assert asked == [] and not recorder.named("sentinel") and not recorder.named("uv --directory")
+    assert tags(repo) == [] and not (made.out / f"sentinelci-{VERSION}").exists()
+
+
+def test_a_build_that_leaves_another_file_is_not_signed(repo: Path, tmp_path: Path) -> None:
+    recorder, _, tools = setup(repo)
+    tools.extra = ["notes.txt"]
+    made = make_release(repo, tmp_path, recorder)
+    with pytest.raises(release.ReleaseError, match=r"no artifact: notes\.txt"):
+        made()
+    assert not recorder.named("cosign sign-blob") and tags(repo) == []
 
 
 # ---------------------------------------------------------------- with the real Cosign (opt-in)

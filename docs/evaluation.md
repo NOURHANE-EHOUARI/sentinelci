@@ -633,6 +633,26 @@ $
 The output is empty (checked on `e9a1eb9` before this change, and to be checked again on the tag). Only the reason
 is mechanical; the rule's aim, that the numbers, the release and the tag are the same code, is unchanged.
 
+**How the tag was made (4 December).** `make release-sentinelci VERSION=1.0.0 PIPELINE=2bdc9d7…` ran on the
+release laptop: the self-gate said PASS for `2bdc9d7`, both builds were byte for byte the same, and every artifact
+was signed, attested and verified with the committed public key, then kept in `out/release/sentinelci-1.0.0`. Its
+last step, `git tag --annotate`, then failed: git had no `user.name` on that laptop (`fatal: empty ident name …
+not allowed`). The script cannot be run again for the same version (a version is released once), so the tag was
+made by hand with the script's own command and message, after setting the identity:
+
+```console
+$ SUMS=$(sha256sum out/release/sentinelci-1.0.0/SHA256SUMS | cut -d' ' -f1)
+$ git tag --annotate v1.0.0 --message "$(printf 'SentinelCI 1.0.0\n\nSHA256SUMS sha256:%s\n' "$SUMS")" \
+    2bdc9d7e8324f093ffa4ba332963f4bce2f94702
+```
+
+Two checks were run before it was pushed: the tag points at `2bdc9d7` (`git rev-parse v1.0.0^{commit}`, the push
+guarded by that comparison), and `git diff --stat d1df4a5 v1.0.0 -- . ':!docs'` is empty. Its message carries
+`SHA256SUMS sha256:db6dce7260fca3298e4ec5f0395b09666720f4b933175d35b54a0a26eec015e8`, the digest of the published
+`SHA256SUMS`, as the script would have written it. The script now checks git's identity before it opens the key
+(1.1.151). The same release listed `uv build`'s `.gitignore` in `SHA256SUMS` and signed it; it is no artifact, was
+not published, and later releases leave it out.
+
 ### What happened (30 November)
 
 **It ran on 30 November, not 27 November.** The section keeps its name, so that links and the v1.0.0 tag rule
