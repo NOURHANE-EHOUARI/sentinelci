@@ -619,6 +619,20 @@ video and the tag are the same code (engine 1.0.0, #101). If a fix has to land o
 tag, the tag goes on the commit with the fix (the release is built from the code that ships), and either the step
 the fix concerns is run again, or the report names the fix, the step and why it was not run again.
 
+**The tag rule, made precise after the run (4 December, agreed by both of us, no code changed).** The rule above
+names the run's commit, `d1df4a5`, but `make release-sentinelci` releases only origin's `main`, fetched at release
+time (clean tree, `git archive HEAD`), and tags that commit: it cannot release or tag an older one. Since
+`d1df4a5`, `main` gained only the results pull requests, which change nothing outside `docs/`. So `v1.0.0` goes on
+`main` at release time, whose code, policies, tool lock and waivers are byte for byte those the run measured:
+
+```console
+$ git diff --stat d1df4a5 v1.0.0 -- . ':!docs'
+$
+```
+
+The output is empty (checked on `e9a1eb9` before this change, and to be checked again on the tag). Only the reason
+is mechanical; the rule's aim, that the numbers, the release and the tag are the same code, is unchanged.
+
 ### What happened (30 November)
 
 **It ran on 30 November, not 27 November.** The section keeps its name, so that links and the v1.0.0 tag rule
