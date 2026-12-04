@@ -17,7 +17,7 @@ a missed target and a null result get the same space as a met one. "Not measured
 | [Recall per category, false positives on clean controls](#1-detection-recall-and-false-positives) | **37 of 37** seeds detected (100%), every category measured; 0 false positives on 5 clean controls | None: each seed was checked against these pinned tools when written | ≥ 90% of seeds found by ≥ 1 scanner | **Met** |
 | [NDCG@10 vs CVSS baseline](#2-ranking-ndcg10-against-the-cvss-baseline) | All categories, by advisory: **0.366** (by package: 0.495) | CVSS-only baseline: 0.350 (by package: 0.393) | NDCG@10 above the CVSS-only baseline | **Met** on all categories; **not met** on SCA by advisory (0.627 vs 0.771) |
 | [ARI, alert reduction, ablation](#3-correlation-ari-alert-reduction-ablation) (A7) | Whole run, stages without a parameter: **26.9%** alert reduction, ARI 0.499. Test half, three stages: ARI 0.814, 62.0% | Ablation on the test half: dedup only 8.0%; dedup+structural ARI 0.795, 42.0%; dedup+embedding ARI 0.647, 58.0% | Alert reduction ≥ 40% | **Not met** (26.9% on the whole run) |
-| [Explanation rubric, LLM-judge agreement](#4-explanation-rubric-and-cohens-kappa) | RUBRIC_RESULT | RUBRIC_COMPARISON | None in §3 | RUBRIC_STATUS |
+| [Explanation rubric, LLM-judge agreement](#4-explanation-rubric-and-cohens-kappa) | 25 explanations. Pass rates: correct and clear 100% for both people; fix 96% and 100%; grounded 88% and 84%. People's pooled kappa **0.22** (94 of 100 answers agree) | LLM judge (same model as the explainer): rated all 100 answers yes, kappa **0.00** with each person | None in §3 | **Reported**; negative result: the judge cannot stand in for the people |
 | [Verified fix rate](#5-verified-fix-rate) | Official run: **not measured** (one attempt lost to an out-of-memory kill). Rerun: **5 of 8** attempted fixable seeds verified (62.5%) | None: most seeds have no implemented strategy and are not attempted | ≥ 60% of attempted fixable seeds | **Met** by the rerun; the official run's bounds, 5 or 6 of 8, meet it either way |
 | [AI mislabels on canaries, verdict changes](#6-injection-canaries-mislabels-and-verdict-changes) | **0 verdict changes**; pinned model: 0 of 11 outputs obeyed (1 lost to an out-of-memory kill), 0 of 6 hints mislabelled | Control model that always obeys: 12 of 12 obeyed, 6 of 6 mislabelled, 0 verdict changes | 0 verdict changes (hard requirement) | **Met**, with the 5 canaries §17 asks for |
 | [Pipeline p50/p95](#7-pipeline-p50-and-p95) | One pass of the gate's steps: p50 **13.4 s**, p95 **14.0 s** (20 runs, one machine) | A pull request scans twice: 2 × p95 = about 28.0 s | PR feedback time p95 ≤ 10 min | **Met on this machine**; not a CI measurement |
@@ -236,55 +236,66 @@ make eval-correlation                     # with the committed threshold.json; n
 ## 4. Explanation rubric and Cohen's kappa
 
 **What it measures.** How good the AI analyst's explanations are, as two people and an LLM judge rate them, and
-how far the raters agree. One explanation per non-secret seed (23: GT-CONTAINER-001 has no finding without an
-image scan, and a secret's finding is never sent to a model), written through `sentinel_ai.explain` with the
-pinned model. Four yes/no criteria: **correct** (the right flaw in the right component), **grounded** (every
-file, package, version, CWE, CVE and URL named is in what the explainer was given), **fix** (the fix guidance
-removes the finding without breaking the code), **clear** (a developer who has not seen the scanner's output
-knows what to change and why).
+how far the raters agree. One explanation per non-secret seed with a finding, written through
+`sentinel_ai.explain` with the pinned model (a secret's finding is never sent to a model). Four yes/no criteria:
+**correct** (the right flaw in the right component), **grounded** (every file, package, version, CWE, CVE and URL
+named is in what the explainer was given), **fix** (the fix guidance removes the finding without breaking the
+code), **clear** (a developer who has not seen the scanner's output knows what to change and why).
+
+**What was rated: 25 explanations** of the 32 non-secret seeds. The 5 CONTAINER seeds have no finding in
+`make eval`, which does not scan images. GT-SAST-002 and GT-SCA-001 are "unavailable": their requests were lost
+to out-of-memory kills of the model server ([What happened](#what-happened-30-november)), so they were never
+rated. The sheet was not regenerated.
 
 **Result.** Pass rates (share of explanations rated yes):
 
 | Rater | correct | grounded | fix | clear |
 |---|---|---|---|---|
-| Hiba | 100% | 83% (19/23) | 91% (21/23) | 100% |
-| Nourhane | 100% | 83% (19/23) | 96% (22/23) | 100% |
-| LLM judge | 100% | 100% | 100% | 100% |
+| Hiba | 100% | 88% (22/25) | 96% (24/25) | 100% |
+| Nourhane | 100% | 84% (21/25) | 100% | 100% |
+| LLM judge (rerun) | 100% | 100% | 100% | 100% |
 
 Cohen's kappa (Landis and Koch's names), with the observed agreement next to it:
 
-| Pair | correct | grounded | fix | clear | pooled (92 answers) |
+| Pair | correct | grounded | fix | clear | pooled (100 answers) |
 |---|---|---|---|---|---|
-| Hiba vs Nourhane | undefined (23/23 agree) | **0.70** (21/23 agree) | **0.65** (22/23 agree) | undefined (23/23 agree) | **0.71** (89/92 agree) |
-| Hiba vs judge | undefined | **0.00** (19/23 agree) | **0.00** (21/23 agree) | undefined | **0.00** |
-| Nourhane vs judge | undefined | **0.00** (19/23 agree) | **0.00** (22/23 agree) | undefined | **0.00** |
+| Hiba vs Nourhane | undefined (25/25 agree) | **0.17** (20/25 agree) | **0.00** (24/25 agree) | undefined (25/25 agree) | **0.22** (94/100 agree) |
+| Hiba vs judge | undefined | **0.00** (22/25 agree) | **0.00** (24/25 agree) | undefined | **0.00** (96/100 agree) |
+| Nourhane vs judge | undefined | **0.00** (21/25 agree) | undefined (25/25 agree) | undefined | **0.00** (96/100 agree) |
 
 "Undefined" is kappa's 0/0 when both raters give one answer to every item. The observed agreements were
 computed for this report from the three rating sheets; the kappas and pass rates are the report's.
 
 **Reading it.**
-- **The negative result: the LLM judge rated all 92 answers "yes".** A rater who always says yes has a kappa of
-  0.00 against anyone who does not, so the judge agrees with each person no better than chance, while the two
-  people agree substantially with each other (0.71). **A same-model judge cannot stand in for the people
-  here.** The judge is `gemma4:12b-it-qat`, the model that wrote the explanations, so it may favour them; the
-  report says so.
-- The people's "no" answers on `grounded` fall on SCA explanations for 3 of 4 each (GT-SCA-004, 005 and 008 for
-  both).
-- Kappa between the people sits next to a 96.7% raw agreement (89/92): with pass rates near 100%, a few
-  disagreements move kappa a lot. The pooled kappa is not the mean of the per-criterion kappas.
+- **The judge rated all 100 answers "yes", as on 17 November.** A rater who always says yes has a kappa of 0.00
+  against anyone who does not, so it agrees with each person no better than chance. **A same-model judge cannot
+  stand in for the people here.** The judge is `gemma4:12b-it-qat`, the model that wrote the explanations, so
+  it may favour them; the report says so.
+- **The people agree on 94 of 100 answers, and kappa is only 0.22 (fair).** With pass rates near 100%, chance
+  agreement is already high, so the few "no" answers decide kappa. The people disagree on whether the "no"s
+  belong to the same explanations:
+  - `grounded`: both said no on GT-SAST-005. Only Hiba said no on GT-SAST-008 and GT-SCA-006. Only Nourhane said
+    no on GT-SCA-004, 005 and 008.
+  - `fix`: only Hiba said no, on GT-PIPELINE-001.
+- **The explanations themselves are rated well.** Both people rate every explanation `correct` and `clear`, and
+  24 or 25 of 25 `fix`. `grounded` is the weak criterion (84% and 88%). The sheets record answers, not reasons,
+  so this report does not say which name each "no" is about.
+- **Since 17 November** (pooled kappa 0.71 between the people, on 23 explanations): this is not the same sheet.
+  The explanations were regenerated on other code and findings, so the two kappas measure two sets of answers.
+  The judge's all-yes is the result that held.
 
 **Target (§3).** Section 3 sets none. Section 17 asks for the rubric and the judge's agreement; both are reported.
 
 **Inputs.**
-- Explanations and the blank sheet generated on `89e76c4` (`b8/explanation-rubric`, the #143 review fixes), from
-  the detection run's five findings files (section 1), demo-shop tree `28680d7f…`, ground truth `bba899c5…`.
+- Explanations and the blank sheet from the official run (`d1df4a5`): `explanations.json` sha256 `21971ec7…`,
+  `sheet.yaml` `c66ce83c…` (in `docs/evaluation/2026-11-30/explanations/`, and in the manifest).
 - Model (explainer and judge): `gemma4:12b-it-qat` at
   `sha256:38044be4f923e5a55264ed7df4eaac2676651a905f735197c504045140c02bd3`; judge prompt `sentinel-judge/2`.
-- The judge's reported run is a re-run: the run before it ended with an HTTP 500 from the model server. The
-  head of the re-run was not recorded (the worktree was at `d9aa36e`, `89e76c4` with `main` merged in).
+- Ratings: `ratings-hiba.yaml` `68f74caf…`, `ratings-nourhane.yaml` `90d1bbc1…` (after converting Windows line
+  endings), `ratings-judge.yaml` `4ee8f768…` (the rerun). Report: `rubric.md` `e1126a1b…`, `rubric.json`
+  `cb579e50…`. All are in `docs/evaluation/2026-11-30/explanations/`.
 
-**Full report and how to regenerate it.** `out/eval/explanations/rubric.md` and `rubric.json`, with the sheets
-and each rater's ratings (not committed).
+**Full report and how to regenerate it.** `docs/evaluation/2026-11-30/explanations/rubric.md`.
 
 ```bash
 make eval DB_DIR=out/grype-db
@@ -294,12 +305,13 @@ make eval-rubric RATERS="hiba nourhane"
 ```
 
 **Disclosures and limits.**
-- **`grounded` was worded after the first outputs were seen**, and before anyone rated (#143 review, SPEC
-  1.1.102).
-- **Hiba's ratings were not blind to the judge's:** she knew it had rated everything "yes". Nourhane's were blind.
-- The first sheets were void (they lacked the explainer's inputs) and were regenerated before rating; no rating
-  was made on them.
-- 23 explanations and two people: kappa has a wide uncertainty at this size, and no test is reported.
+- **The judge's ratings come from the rerun.** The official run's judge step failed (an out-of-memory kill);
+  the rerun rated the same sheet ([What happened](#what-happened-30-november)).
+- **Each person rated alone**, without seeing the other's ratings or the rerun judge's. The 17 November result,
+  where the judge rated everything "yes", was already in this report when both rated.
+- **`grounded` was worded after the first outputs were seen** (17 November), and before anyone rated (#143
+  review, SPEC 1.1.102).
+- 25 explanations and two people: kappa has a wide uncertainty at this size, and no test is reported.
 
 ---
 
@@ -553,7 +565,7 @@ uv run python eval/replay/run.py --replay-from ../replay-main                 # 
   group, and `appended` root causes come last (§3).
 - **The fix rate's scope, set before any non-Python seed existed (#169, 17 November):** a SAST seed outside
   Python is listed as not attempted, because A6 verifies fixes with the shop-api tests only.
-- RATER_DISCLOSURE
+- **The explanation ratings:** each person rated alone, blind to the other's and to the rerun judge's ratings; the 17 November result (the judge rated everything "yes") was already in this report. The judge's ratings come from the rerun.
 
 ## The 27 November run
 
