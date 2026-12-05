@@ -108,7 +108,7 @@ are reported as plainly as the hits.
 | Explanations | (a rubric, §17) | Two people rated 25 explanations on four criteria, each alone. Both rated every explanation correct and clear; grounded 88% and 84%. They agree on 94 of 100 answers, yet their kappa is only 0.22: almost every answer is yes, so the few no answers decide it. A judge using the same model rated all 100 answers yes (kappa 0.00 with each person), so people, not that judge, rate explanations | `make eval-rubric` |
 | Replay determinism | 100% identical | **Met:** 10 of 10 recorded decisions replayed byte for byte | `make eval-replay` |
 | PR feedback time | p95 ≤ 10 min | **Met on one machine:** one pass of the gate's steps, p50 13.4 s and p95 14.0 s over 20 runs. A pull request scans its head and its base, so about 28 s | `make eval-timing` |
-| Verified fix rate | ≥ 60% | **Met:** 5 of 8 attempted fixable seeds verified (62.5%), in a rerun on the same commit. The official run lost one attempt to an out-of-memory kill and is reported as not measured; its bounds, 5 or 6 of 8, meet the target either way. Seeds with no implemented strategy (dependency bumps, secrets, workflows, Terraform) are listed, not attempted | `make eval-fixrate` |
+| Verified fix rate | ≥ 60% | **Met:** 5 of 8 attempted fixable seeds verified (62.5%), in a rerun on the same commit. The official run lost one attempt to an out-of-memory kill and is reported as not measured; its bounds, 5 or 6 of 8, meet the target either way. Seeds with no implemented strategy (dependency bumps, secrets, workflows, Terraform) and the 4 SAST seeds outside Python (in JavaScript: a fix is verified with shop-api's Python tests) are listed, not attempted | `make eval-fixrate` |
 
 ## Try it
 
@@ -137,7 +137,33 @@ Anyone can check the published release with the committed public key (no transpa
 sha256sum --check --ignore-missing SHA256SUMS   # v1.0.0's list also names an unpublished .gitignore
 cosign verify-blob --key deploy/keys/release.pub --insecure-ignore-tlog=true \
   --bundle SHA256SUMS.sigstore.json SHA256SUMS
+cosign verify-blob-attestation --key deploy/keys/release.pub --insecure-ignore-tlog=true \
+  --type https://github.com/NOURHANE-EHOUARI/sentinelci/specs/release-decision/v1 \
+  --bundle sentinelci-1.0.0-py3-none-any.whl.decision.sigstore.json sentinelci-1.0.0-py3-none-any.whl
+jq -r '.dsseEnvelope.payload | @base64d | fromjson | .predicate | .verdict, .subject.commit' \
+  sentinelci-1.0.0-py3-none-any.whl.decision.sigstore.json   # PASS, 2bdc9d7e8324f093ffa4ba332963f4bce2f94702
 ```
+
+The `v1.0.0` tag was made by hand with the release script's own command and message, after the script had
+signed and verified everything; [the evaluation report](docs/evaluation.md) says how, and which checks were run
+before it was pushed. The tag's code differs from the evaluated commit `d1df4a5` only under `docs/`.
+
+## Limits
+
+What v1.0.0 does not do, or did not reach, said once here (each is detailed in the evaluation report or the
+specification):
+
+- **Two targets missed:** alert reduction on the whole run (26.9% against 40%), and SCA ranking by advisory
+  against the CVSS-only baseline.
+- **The fix rate rests on a rerun** and on 8 attempted seeds. Dependency bumps, secrets, CI workflows, Terraform
+  and SAST outside Python have no implemented fix strategy and are not attempted.
+- **The explanation rubric has two raters and 25 items.** Their agreement is low beyond chance (kappa 0.22,
+  with almost every answer "yes"), and the LLM judge is no substitute for them.
+- **One machine, one run.** Timing, replay and the AI steps were measured on one machine. The model server's
+  out-of-memory kills cost one canary output, two explanations and two steps that were rerun.
+- **Signing uses a key pair on a laptop**, not keyless signing, and nothing is in a public transparency log.
+- **demo-shop's base image** carries Debian CVEs with no fix for trixie. They are waived until 13 December 2026,
+  each with an owner and a justification (`.sentinel/waivers.yaml`), and must then be renewed or fixed.
 
 ## Repository layout
 
