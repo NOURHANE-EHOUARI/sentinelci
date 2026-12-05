@@ -1245,14 +1245,14 @@ in `docs/threat-model.md`.
 The numbers below are the 30 November run's (`docs/evaluation.md`); a missed target is said as missed. Track A:
 hardened reusable pipeline designed against the 2026 Trivy compromise · SBOMs, Cosign signing, attestations and
 SLSA provenance enforced at admission by Kyverno, with `make demo-attack`'s five attacks each refused by the check
-meant for it (`deploy/kind/`) ·
-verified auto-remediation (5 of 8 attempted fixable seeds verified, 62.5%) · alert reduction by deduplication,
-structural grouping and embedding clustering: 26.9% on the whole run without the embedding stage, short of the 40%
-target; with all three stages, 62.0% and an ARI of 0.814 against hand labels on the held-out half. Track B: OPA risk-based gate combining CVSS, EPSS, KEV, reachability and exposure; signed,
+meant for it (`deploy/kind/`) · verified auto-remediation (5 of 8 attempted fixable seeds verified, 62.5%) · alert
+reduction by deduplication, structural grouping and embedding clustering: 26.9% on the whole run without the
+embedding stage, short of the 40% target; with all three stages, 62.0% and an ARI of 0.814 against hand labels on
+the held-out half. Track B: OPA risk-based gate combining CVSS, EPSS, KEV, reachability and exposure; signed,
 replayable decisions (10 of 10 replayed byte for byte) · LLM analyst with schema-constrained outputs and injection
-isolation (0 verdict changes across 5 canaries, with the pinned model and with a control model that obeys every instruction) ·
-NDCG@10 from 0.350 (CVSS-only baseline) to 0.366, still below the baseline on SCA alone by advisory ·
-FastAPI/PostgreSQL control plane and React dashboard.
+isolation (0 verdict changes across 5 canaries, with the pinned model and with a control model that obeys every
+instruction) · NDCG@10 from 0.350 (CVSS-only baseline) to 0.366, still below the baseline on SCA alone by advisory
+· FastAPI/PostgreSQL control plane and React dashboard.
 
 ## 20. Sprint 0 checklist
 
