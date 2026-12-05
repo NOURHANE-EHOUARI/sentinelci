@@ -326,14 +326,40 @@ def registry_tls(pins: Pins, directory: Path, run: Run = run_command) -> Path:
     return ca
 
 
+# Where distributions keep their CA bundle, for a Python whose OpenSSL default names a file that is not
+# there (a standalone build on Ubuntu points at /usr/lib/ssl/cert.pem): Debian and Ubuntu, Fedora and RHEL,
+# Alpine and macOS.
+DISTRO_CAFILES = (
+    Path("/etc/ssl/certs/ca-certificates.crt"),
+    Path("/etc/pki/tls/certs/ca-bundle.crt"),
+    Path("/etc/ssl/cert.pem"),
+)
+
+
+def host_cafile(candidates: tuple[Path, ...] = DISTRO_CAFILES) -> Path:
+    """The host's CA bundle: SSL_CERT_FILE when set (it must exist: a wrong value is an error, not a guess),
+    else the first that exists of Python's OpenSSL defaults and the distributions' usual files."""
+    named = os.environ.get("SSL_CERT_FILE")
+    if named:
+        if not Path(named).is_file():
+            raise ClusterError(f"SSL_CERT_FILE names {named}, which is not a file")
+        return Path(named)
+    paths = ssl.get_default_verify_paths()
+    defaults = [Path(p) for p in (paths.cafile, paths.openssl_cafile) if p]
+    for candidate in (*defaults, *candidates):
+        if candidate.is_file():
+            return candidate
+    tried = ", ".join(str(p) for p in (*defaults, *candidates))
+    raise ClusterError(f"no CA bundle found on this host (tried {tried}): set SSL_CERT_FILE to the system's")
+
+
 def trust_bundle(tls: Path = TLS_DIR) -> Path:
     """The CAs the host's tools trust (SSL_CERT_FILE's, or the system's) and the cluster's: what cosign, crane
     and `sentinel verify` need, as SSL_CERT_FILE, to reach the registry over TLS. Written next to the CA."""
     ca, bundle = tls / "ca.crt", tls / "trust.pem"
     if not ca.is_file():
         raise ClusterError(f"{ca} is missing: the registry's CA comes from `make kind-up`")
-    paths = ssl.get_default_verify_paths()
-    system = Path(os.environ.get("SSL_CERT_FILE") or paths.cafile or paths.openssl_cafile)
+    system = host_cafile()
     if system.resolve() != bundle.resolve():  # already ours: never add the CA twice
         bundle.write_text(system.read_text(encoding="utf-8") + "\n" + ca.read_text(encoding="ascii"), "utf-8")
     return bundle

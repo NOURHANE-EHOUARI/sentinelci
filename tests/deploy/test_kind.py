@@ -402,6 +402,44 @@ def test_the_trust_bundle_is_the_hosts_cas_and_the_clusters_once(
     assert cluster.trust_bundle(tls).read_text("utf-8") == expected, "the cluster's CA is never added twice"
 
 
+class _NoDefaults:
+    """`ssl.get_default_verify_paths()` of a standalone Python on Ubuntu: its OpenSSL default is not there."""
+
+    def __init__(self, missing: Path) -> None:
+        self.cafile, self.openssl_cafile = None, str(missing)
+
+
+def test_without_ssl_cert_file_the_distributions_bundle_is_found(
+    tls: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """5 December rehearsal on Ubuntu: /usr/lib/ssl/cert.pem does not exist; the CAs are in Debian's file."""
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
+    missing, debian = tmp_path / "usr-lib-ssl-cert.pem", tmp_path / "ca-certificates.crt"
+    debian.write_text("-----BEGIN DEBIAN CA-----\n", encoding="utf-8")
+    monkeypatch.setattr(cluster.ssl, "get_default_verify_paths", lambda: _NoDefaults(missing))
+    monkeypatch.setattr(cluster, "DISTRO_CAFILES", (tmp_path / "absent.crt", debian))
+    assert cluster.host_cafile(cluster.DISTRO_CAFILES) == debian
+    monkeypatch.setattr(cluster, "host_cafile", lambda: debian)
+    assert cluster.trust_bundle(tls).read_text("utf-8").startswith("-----BEGIN DEBIAN CA-----")
+
+
+def test_no_ca_bundle_anywhere_says_to_set_ssl_cert_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("SSL_CERT_FILE", raising=False)
+    monkeypatch.setattr(cluster.ssl, "get_default_verify_paths", lambda: _NoDefaults(tmp_path / "gone.pem"))
+    with pytest.raises(cluster.ClusterError, match="set SSL_CERT_FILE"):
+        cluster.host_cafile((tmp_path / "absent.crt",))
+
+
+def test_an_ssl_cert_file_that_is_not_there_is_an_error_not_a_guess(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("SSL_CERT_FILE", str(tmp_path / "typo.pem"))
+    with pytest.raises(cluster.ClusterError, match="not a file"):
+        cluster.host_cafile((tmp_path,))
+
+
 def test_without_the_clusters_ca_there_is_no_trust_bundle(tmp_path: Path) -> None:
     with pytest.raises(cluster.ClusterError, match="make kind-up"):
         cluster.trust_bundle(tmp_path)
