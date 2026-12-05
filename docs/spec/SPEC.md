@@ -10,6 +10,7 @@
 
 | Version | Change |
 |---|---|
+| 1.1.153 | §19 the CV and interview kit's [X] placeholders replaced with the 30 November run's numbers (`docs/evaluation.md`), each missed target said as missed: verified fixes 5 of 8 (62.5%), alert reduction 26.9% (short of 40%; held-out ARI 0.814), 0 verdict changes across 5 canaries, NDCG@10 0.350 to 0.366 (below the baseline on SCA by advisory), replay 10 of 10, and Kyverno's results from the kind tests. Docs only. |
 | 1.1.152 | M5 the final README (§16): its status names the v1.0.0 release of 4 December, its Results table gives the numbers of the 30 November run (`docs/evaluation.md`, `d1df4a5`) in place of the provisional ones of 15 to 17 November, with each target's status and the report's disclosures (the correlation test half seen in the rehearsal, the fix rate measured by the rerun, the low kappa when almost every answer is yes), and "Try it" shows how to verify the release with the committed public key (`sha256sum --check --ignore-missing`: v1.0.0's `SHA256SUMS` lists `uv build`'s `.gitignore`, which was not published, 1.1.151). It also verifies the decision attestation, and has a Limits section (both from Hiba's #200, closed in favour of this one). The demo video's link comes with the recording. |
 | 1.1.151 | A10 the release script checks, before it opens the key, that git can name who makes the tag (`git var GIT_COMMITTER_IDENT`): on 4 December, v1.0.0 was signed and verified, then `git tag` failed on an empty `user.name`, and the tag was made by hand with the script's command and message (`docs/evaluation.md` says how, with the two checks run before the push). `uv build`'s `.gitignore` is no longer summed or signed as an artifact, and any other file the build leaves is refused. 2 new tests; 3 fail on the old script. Corrections to 1.1.150 (Hiba's review of #196): 4 of its 19 findings are of unknown severity in Grype, not HIGH (CVE-2026-120666 on the three OpenSSL packages, and CVE-2026-40558); they block because the risk model counts an unknown severity as HIGH, as intended. And most of the 7 CVEs are "won't fix" in Debian rather than open: the 19 justifications now say "no fix in Debian for trixie" instead of "open in Debian". |
 | 1.1.150 | A4 the shop-api release of 4 December blocked on SC-002: Grype's database of 4 December (v6.1.10) reports 7 HIGH CVEs in the pinned base `python:3.12.16-slim-trixie@sha256:5e2bdb1b` that the 29 November scan did not: 6 in OpenSSL (CVE-2026-84786, -107493, -107494, -120666, -121482, -124709, on `libssl3t64`, `openssl` and `openssl-provider-legacy`) and 1 in `perl-base` (CVE-2026-40558). None has a fixed version for trixie. 19 waivers, one per CVE and package, owner, justification and the same expiry as the base-image OpenSSL waivers (13 December); no rule, policy or scanner changed. Removing them comes with the base bump after the release. |
@@ -1241,12 +1242,17 @@ in `docs/threat-model.md`.
 
 ## 19. CV and interview kit
 
-Replace every [X] with a measured number. Track A: hardened reusable pipeline designed against the 2026 Trivy
-compromise · SBOMs, Cosign signing, attestations and SLSA provenance enforced by Kyverno · verified auto-
-remediation ([X]% verified fixes) · [X]% triage reduction via dedup + embedding clustering. Track B: OPA risk-based
-gate combining CVSS, EPSS, KEV, reachability and exposure; signed, replayable decisions · LLM analyst with
-schema-constrained outputs and injection isolation (0 verdict changes across [X] canaries) · NDCG@10 from [X] to
-[X] vs CVSS baseline · FastAPI/PostgreSQL control plane and React dashboard.
+The numbers below are the 30 November run's (`docs/evaluation.md`); a missed target is said as missed. Track A:
+hardened reusable pipeline designed against the 2026 Trivy compromise · SBOMs, Cosign signing, attestations and
+SLSA provenance enforced by Kyverno (the signed release admitted, every bad image and all 5 attacks refused) ·
+verified auto-remediation (5 of 8 attempted fixable seeds verified, 62.5%) · alert reduction by dedup and
+embedding clustering: 26.9% on the whole run, short of the 40% target, and an ARI of 0.814 against hand labels on
+the held-out half. Track B: OPA risk-based gate combining CVSS, EPSS, KEV, reachability and exposure; signed,
+replayable decisions (10 of 10 replayed byte for byte) · LLM analyst with schema-constrained outputs and injection
+isolation (0 verdict changes across 5 canaries, with the pinned model and with a control model that obeys every
+instruction) ·
+NDCG@10 from 0.350 (CVSS-only baseline) to 0.366, still below the baseline on SCA alone by advisory ·
+FastAPI/PostgreSQL control plane and React dashboard.
 
 ## 20. Sprint 0 checklist
 
