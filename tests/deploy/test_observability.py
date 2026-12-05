@@ -157,3 +157,15 @@ def test_the_block_rate_and_remediation_success_are_the_ratios_of_spec_section_1
         'sum by (strategy) (increase(sentinel_remediation_attempts_total{outcome="VERIFIED"}[7d]))'
         " / sum by (strategy) (increase(sentinel_remediation_attempts_total[7d]) > 0)"
     ]
+
+
+def test_recorded_totals_show_what_increase_cannot() -> None:
+    """5 December rehearsal: a counter series that first appears at 1 (the first WARN release, the first
+    verification) shows no increase over a day, so the per-day panels left them out. The totals show them."""
+    panels = {panel["title"]: panel for path in DASHBOARDS for panel in dashboard(path)["panels"]}
+    assert [t["expr"] for t in panels["Decisions recorded, by verdict and context"]["targets"]] == [
+        "sum by (verdict, context) (sentinel_gate_decisions_total)"
+    ]
+    assert [t["expr"] for t in panels["Attestation verifications recorded, by result"]["targets"]] == [
+        "sum by (result) (sentinel_attestation_verifications_total)"
+    ]
