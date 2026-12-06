@@ -104,4 +104,22 @@ describe("Finding detail", () => {
     await screen.findByRole("heading", { name: FINDING.title });
     expect(screen.queryByRole("complementary", { name: "Root-cause group" })).toBeNull();
   });
+
+  it("shows the risk score's factors as recorded, in the formula's order, and only numbers", async () => {
+    const scored = { ...FINDING, risk: { priority: "P1", score: 52.5,
+      factors: { R: 1, X: 1, E: 0.7, S: 0.75, Z: "high" }, model_version: "1.0.0" } };
+    fakeApi({ [`/api/v1/findings/${ID}`]: { body: { ...detail, finding: scored } } });
+    renderAt(`/findings/${ID}`);
+    const factors = await screen.findByLabelText("Score factors");
+    expect(factors.textContent).toBe(
+      "100×severity 0.75×exploitability 0.70×exposure 1.00×reachability 1.00=52.5",
+    );
+  });
+
+  it("shows no factors when the finding records none", async () => {
+    fakeApi({ [`/api/v1/findings/${ID}`]: { body: detail } });
+    renderAt(`/findings/${ID}`);
+    await screen.findByRole("heading", { name: FINDING.title });
+    expect(screen.queryByLabelText("Score factors")).toBeNull();
+  });
 });

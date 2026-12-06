@@ -1,1 +1,372 @@
 @import "tailwindcss";
+
+/* The dashboard's theme: warm paper and ink, with one red.
+ *
+ * The pages keep Tailwind's semantic names (bg-white for a surface, text-slate-500 for muted text, red for
+ * danger...). This theme maps those names, so every page follows it without a per-page rewrite: "white" is a
+ * raised sheet, the slate scale runs from the page's beige (50) to its ink (900), and sky, the pages' link
+ * colour, is the accent: a deep oxblood. Danger keeps a brighter, warmer red; the other hues keep Tailwind's
+ * light shades. */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --color-white: #fffcf6;
+
+  --color-slate-50: #f4eee2;
+  --color-slate-100: #ece4d4;
+  --color-slate-200: #e0d5c0;
+  --color-slate-300: #cdbfa6;
+  --color-slate-400: #a8997e;
+  --color-slate-500: #7c705c;
+  --color-slate-600: #5f5545;
+  --color-slate-700: #463e32;
+  --color-slate-800: #2f2a22;
+  --color-slate-900: #1f1a15;
+
+  --color-red-600: #d23b2e;
+  --color-red-700: #b3261e;
+
+  --color-sky-100: #f5e1dc;
+  --color-sky-400: #b04a44;
+  --color-sky-700: #8e1f24;
+  --color-sky-800: #6e171b;
+
+  --color-console-ink: #f1e9da;
+  --color-accent: #9e2a2b;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-slate-50);
+    /* A faint paper grain, drawn inline: no image to fetch. */
+    background-image:
+      radial-gradient(55rem 26rem at 88% -8%, rgb(158 42 43 / 0.10), transparent 70%),
+      radial-gradient(45rem 24rem at -8% 4%, rgb(217 173 60 / 0.12), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    color: var(--color-slate-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: rgb(158 42 43 / 0.18);
+  }
+
+  /* Tables: every page's lists. A flat card, quiet headers, a row lights up under the pointer. */
+  table {
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--color-white);
+    box-shadow:
+      0 0 0 1px var(--color-slate-200),
+      0 1px 0 rgb(255 255 255 / 0.8) inset,
+      0 18px 36px -24px rgb(70 40 20 / 0.35);
+  }
+
+  thead th {
+    background: var(--color-slate-100);
+    color: var(--color-slate-500);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  th,
+  td {
+    padding: 0.65rem 0.85rem !important;
+  }
+
+  /* The pages draw row lines with a bare border-b, which Tailwind v4 colours with the text: a hairline instead. */
+  tr,
+  th,
+  td {
+    border-color: var(--color-slate-200) !important;
+  }
+
+  tbody tr {
+    transition: background-color 140ms ease;
+  }
+
+  tbody tr:hover {
+    background: var(--color-slate-100);
+  }
+
+  tbody td:first-child {
+    transition: box-shadow 180ms ease;
+  }
+
+  tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+
+  a {
+    transition: color 140ms ease;
+  }
+
+  main a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: color 140ms ease, background-size 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  main a:hover {
+    background-size: 100% 1px;
+  }
+
+  pre,
+  code {
+    font-family: var(--font-mono);
+  }
+
+  select,
+  input {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-slate-300);
+    background: var(--color-white);
+    color: var(--color-slate-900);
+    padding: 0.3rem 0.6rem;
+    transition: border-color 140ms ease;
+  }
+
+  select:hover,
+  input:hover {
+    border-color: var(--color-slate-400);
+  }
+
+  select:focus-visible,
+  input:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* A raised panel, for the Overview. */
+  .panel {
+    border-radius: 0.75rem;
+    background: linear-gradient(180deg, #fffdf9, var(--color-white));
+    box-shadow:
+      0 0 0 1px var(--color-slate-200),
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 2px 4px rgb(70 40 20 / 0.04),
+      0 18px 36px -22px rgb(70 40 20 / 0.32);
+    transition: box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .panel:hover {
+    box-shadow:
+      0 0 0 1px var(--color-slate-300),
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 2px 4px rgb(70 40 20 / 0.05),
+      0 22px 40px -22px rgb(70 40 20 / 0.4);
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px var(--color-slate-300),
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 28px 48px -24px rgb(70 40 20 / 0.5);
+  }
+
+  /* A priority card glows in its own colour (--glow), more under the pointer. */
+  .glow-card {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--glow) 28%, transparent),
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 18px 34px -20px color-mix(in srgb, var(--glow) 70%, transparent);
+  }
+
+  .glow-card.lift:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--glow) 45%, transparent),
+      0 1px 0 rgb(255 255 255 / 0.9) inset,
+      0 28px 44px -20px color-mix(in srgb, var(--glow) 85%, transparent);
+  }
+
+  /* The title: ink that warms into the accent red. */
+  .ink-gradient {
+    background: linear-gradient(90deg, var(--color-slate-900) 0%, var(--color-slate-800) 35%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* A track pressed into the sheet, and the ink that fills it. */
+  .sunken {
+    box-shadow: inset 0 1px 2px rgb(70 40 20 / 0.18);
+  }
+
+  .ink-bar {
+    background: linear-gradient(90deg, var(--color-accent), var(--color-red-600));
+    box-shadow: 0 0 10px -1px rgb(210 59 46 / 0.55);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 0.25rem;
+    padding: 0.12rem 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+/* Motion: content settles in when a page opens; nothing moves on its own afterwards. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.page-enter {
+  animation: settle 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Rows and cards arrive one after another: the first dozen staggered, the rest together. */
+.page-enter tbody tr,
+.stagger > * {
+  animation: settle 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.page-enter tbody tr:nth-child(1),
+.stagger > :nth-child(1) { animation-delay: 40ms; }
+.page-enter tbody tr:nth-child(2),
+.stagger > :nth-child(2) { animation-delay: 70ms; }
+.page-enter tbody tr:nth-child(3),
+.stagger > :nth-child(3) { animation-delay: 100ms; }
+.page-enter tbody tr:nth-child(4),
+.stagger > :nth-child(4) { animation-delay: 130ms; }
+.page-enter tbody tr:nth-child(5),
+.stagger > :nth-child(5) { animation-delay: 160ms; }
+.page-enter tbody tr:nth-child(6),
+.stagger > :nth-child(6) { animation-delay: 190ms; }
+.stagger > :nth-child(7) { animation-delay: 220ms; }
+.stagger > :nth-child(n + 8) { animation-delay: 250ms; }
+.page-enter tbody tr:nth-child(7) { animation-delay: 220ms; }
+.page-enter tbody tr:nth-child(8) { animation-delay: 250ms; }
+.page-enter tbody tr:nth-child(9) { animation-delay: 280ms; }
+.page-enter tbody tr:nth-child(10) { animation-delay: 310ms; }
+.page-enter tbody tr:nth-child(11) { animation-delay: 340ms; }
+.page-enter tbody tr:nth-child(n + 12) { animation-delay: 370ms; }
+
+/* A bar that fills from the left, once. */
+.bar-grow {
+  transform-origin: left center;
+  animation: grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 150ms;
+}
+
+/* The mark: the shield arrives, then its check is drawn. */
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mark {
+  animation: mark-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+.mark-check {
+  stroke-dasharray: 1;
+  animation: draw 450ms ease-out 380ms backwards;
+}
+
+/* The active tab's underline slides from tab to tab. */
+.nav-indicator {
+  left: 0;
+  transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1), width 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The score lands last, after its factors. */
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.score-pop {
+  display: inline-block;
+  animation: pop 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .page-enter tbody tr,
+  .stagger > *,
+  .bar-grow,
+  .mark,
+  .mark-check,
+  .score-pop {
+    animation: none;
+  }
+
+  .nav-indicator,
+  .panel,
+  main a {
+    transition: none;
+  }
+
+  .lift:hover {
+    transform: none;
+  }
+}
