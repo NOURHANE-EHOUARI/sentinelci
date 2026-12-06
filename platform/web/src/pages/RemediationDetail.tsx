@@ -84,7 +84,7 @@ export function RemediationDetailPage() {
         <dt className="text-slate-500">Proposal</dt>
         <dd className="font-mono text-xs">{view.proposalId}</dd>
       </dl>
-      <pre className="mt-3 overflow-x-auto rounded bg-slate-900 p-3 text-xs text-slate-100" aria-label="Diff">
+      <pre className="mt-3 overflow-x-auto rounded-xl bg-console-ink p-4 text-xs text-slate-800 ring-1 ring-slate-200" aria-label="Diff">
         {view.diff}
       </pre>
     </section>

@@ -1,42 +1,55 @@
 import { ApiError } from "../api/client";
 import { asVerdict } from "../api/decision";
 
+// Pills on the dark console: a tinted fill, a bright label and a hairline ring of the same hue.
+const RED = "bg-red-100 text-red-700 ring-1 ring-inset ring-red-600/40";
+const RED_SOLID = "bg-gradient-to-r from-rose-600 to-red-500 text-white shadow-[0_0_16px_-2px_rgb(255_77_109/0.7)]";
+const AMBER = "bg-amber-100 text-amber-700 ring-1 ring-inset ring-amber-400/40";
+const GREEN = "bg-emerald-100 text-emerald-700 ring-1 ring-inset ring-emerald-700/40";
+const SKY = "bg-sky-100 text-sky-700 ring-1 ring-inset ring-sky-400/40";
+const MUTED = "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-300";
+
 const SEVERITY_STYLE: Record<string, string> = {
-  CRITICAL: "bg-red-700 text-white",
-  HIGH: "bg-red-100 text-red-800",
-  MEDIUM: "bg-amber-100 text-amber-800",
-  LOW: "bg-sky-100 text-sky-800",
-  INFO: "bg-slate-100 text-slate-700",
+  CRITICAL: RED_SOLID,
+  HIGH: RED,
+  MEDIUM: AMBER,
+  LOW: SKY,
+  INFO: MUTED,
 };
 
 export function Badge({ value }: { value: string | null }) {
-  const style = (value && SEVERITY_STYLE[value]) ?? "bg-slate-100 text-slate-700";
-  return <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${style}`}>{value ?? "—"}</span>;
+  const style = (value && SEVERITY_STYLE[value]) ?? MUTED;
+  return <span className={`pill ${style}`}>{value ?? "—"}</span>;
 }
 
 export function Failure({ error }: { error: unknown }) {
   const reason = error instanceof ApiError ? `The API answered ${error.status}.` : "The API could not be reached.";
   return (
-    <p role="alert" className="rounded border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+    <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
       {reason}
     </p>
   );
 }
 
 export function Loading() {
-  return <p className="text-sm text-slate-500">Loading…</p>;
+  return (
+    <p className="flex items-center gap-2 text-sm text-slate-500">
+      <span className="h-3 w-3 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" aria-hidden="true" />
+      Loading…
+    </p>
+  );
 }
 
 const VERDICT_STYLE: Record<string, string> = {
-  PASS: "bg-emerald-100 text-emerald-800",
-  WARN: "bg-amber-100 text-amber-800",
-  BLOCK: "bg-red-700 text-white",
+  PASS: GREEN,
+  WARN: AMBER,
+  BLOCK: RED_SOLID,
 };
 
 /** The gate's verdict on a release. */
 export function Verdict({ value }: { value: string }) {
-  const style = VERDICT_STYLE[value] ?? "bg-slate-100 text-slate-700";
-  return <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${style}`}>{value}</span>;
+  const style = VERDICT_STYLE[value] ?? MUTED;
+  return <span className={`pill ${style}`}>{value}</span>;
 }
 
 /** What `sentinel verify` found on the release laptop: trusted, not trusted, or nothing signed (a BLOCK). */
@@ -70,15 +83,15 @@ export function utc(value: string | null): string {
 }
 
 const OUTCOME_STYLE: Record<string, string> = {
-  VERIFIED: "bg-emerald-100 text-emerald-800",
-  REJECTED: "bg-amber-100 text-amber-800",
-  FAILED: "bg-red-100 text-red-800",
+  VERIFIED: GREEN,
+  REJECTED: AMBER,
+  FAILED: RED,
 };
 
 /** The outcome of a remediation attempt. */
 export function Outcome({ value }: { value: string }) {
-  const style = OUTCOME_STYLE[value] ?? "bg-slate-100 text-slate-700";
-  return <span className={`rounded px-1.5 py-0.5 text-xs font-semibold ${style}`}>{value}</span>;
+  const style = OUTCOME_STYLE[value] ?? MUTED;
+  return <span className={`pill ${style}`}>{value}</span>;
 }
 
 /** The gate's verdict. A run without a decision, or a value that is not a verdict, reads "No decision":
@@ -86,7 +99,7 @@ export function Outcome({ value }: { value: string }) {
 export function VerdictBadge({ value }: { value: unknown }) {
   const verdict = asVerdict(value);
   if (verdict === null) {
-    return <span className="rounded border border-dashed border-slate-300 px-1.5 py-0.5 text-xs text-slate-600">No decision</span>;
+    return <span className="pill border border-dashed border-slate-300 text-slate-600">No decision</span>;
   }
-  return <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${VERDICT_STYLE[verdict]}`}>{verdict}</span>;
+  return <span className={`pill ${VERDICT_STYLE[verdict]}`}>{verdict}</span>;
 }
