@@ -16,7 +16,7 @@ const PRIORITY_COLOR: Record<string, string> & { unscored: string } = {
 };
 
 const PRIORITY_NOTE: Record<string, string> = {
-  P0: "blocks a release unless waived",
+  P0: "blocks unless waived (SC-002)",
   P1: "warns (blocks in strict)",
   P2: "reported",
   P3: "reported",

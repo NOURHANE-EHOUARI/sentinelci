@@ -103,7 +103,7 @@ export function App() {
             className="pill hidden shrink-0 bg-emerald-100 text-emerald-700 shadow-[inset_0_0_0_1px_rgb(52_227_164/0.3)] 2xl:inline-flex"
             title="Every verdict comes from the Rego policies; AI output is shown as advice only."
           >
-            <span className="pulse-dot" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-700" aria-hidden="true" />
             Deterministic gate · AI advises
           </span>
         </div>
@@ -128,7 +128,7 @@ export function App() {
         </Suspense>
       </main>
       <footer className="mx-auto max-w-7xl px-6 pb-8 text-xs text-slate-400">
-        SentinelCI · every decision is signed, replayable evidence · AI output never changes a verdict
+        SentinelCI · every decision records the digests of its inputs and can be replayed · AI output never changes a verdict
       </footer>
     </div>
   );

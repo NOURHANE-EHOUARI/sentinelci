@@ -179,31 +179,4 @@
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
-
-  .pulse-dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 9999px;
-    background: #34e3a4;
-    box-shadow: 0 0 0 0 rgb(52 227 164 / 0.6);
-    animation: pulse 2.2s infinite;
-  }
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(52 227 164 / 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 0.45rem rgb(52 227 164 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(52 227 164 / 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pulse-dot {
-    animation: none;
-  }
 }
