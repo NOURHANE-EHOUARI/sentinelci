@@ -1,12 +1,13 @@
 import { ApiError } from "../api/client";
 import { asVerdict } from "../api/decision";
 
-// Pills on the dark console: a tinted fill, a bright label and a hairline ring of the same hue.
+// Pills: a tinted fill, a darker label and a hairline ring of the same hue.
 const RED = "bg-red-100 text-red-700 ring-1 ring-inset ring-red-600/40";
 const RED_SOLID = "bg-red-600 text-[#fff]";
 const AMBER = "bg-amber-100 text-amber-700 ring-1 ring-inset ring-amber-400/40";
 const GREEN = "bg-emerald-100 text-emerald-700 ring-1 ring-inset ring-emerald-700/40";
-const SKY = "bg-sky-100 text-sky-700 ring-1 ring-inset ring-sky-400/40";
+// LOW is indigo, not sky: sky is the accent (links), and a red-tinted LOW would read as danger.
+const SKY = "bg-indigo-50 text-indigo-700 ring-1 ring-inset ring-indigo-200";
 const MUTED = "bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-300";
 
 const SEVERITY_STYLE: Record<string, string> = {

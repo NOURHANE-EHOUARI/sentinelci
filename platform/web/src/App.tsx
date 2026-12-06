@@ -67,8 +67,8 @@ function Icon({ name }: { name: string }) {
 function Mark() {
   return (
     <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-      <path d="M16 2.5 5 7v7.5c0 6.6 4.6 11.7 11 14 6.4-2.3 11-7.4 11-14V7z" fill="#4f8cff" />
-      <path d="m11 16 3.6 3.6L21.5 12.5" fill="none" stroke="#0c0e11" strokeWidth="2.6" strokeLinecap="round"
+      <path d="M16 2.5 5 7v7.5c0 6.6 4.6 11.7 11 14 6.4-2.3 11-7.4 11-14V7z" fill="#9e2a2b" />
+      <path d="m11 16 3.6 3.6L21.5 12.5" fill="none" stroke="#fffcf6" strokeWidth="2.6" strokeLinecap="round"
         strokeLinejoin="round" />
     </svg>
   );

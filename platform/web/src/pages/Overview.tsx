@@ -6,12 +6,12 @@ import { Failure, Loading } from "./common";
 
 /** Each priority's colour: its card's marker and its share of the bar, nothing else. */
 const PRIORITY_COLOR: Record<string, string> & { unscored: string } = {
-  P0: "#e5484d",
-  P1: "#f08c3a",
-  P2: "#e9b949",
-  P3: "#4f8cff",
-  P4: "#6b7380",
-  unscored: "#3a404a",
+  P0: "#c0362c",
+  P1: "#d9822b",
+  P2: "#d9ad3c",
+  P3: "#6b8aa6",
+  P4: "#a8997e",
+  unscored: "#d8ccb4",
 };
 
 /** What the gate does with each priority (SPEC 6.3): SC-002 blocks a P0 without a valid waiver, in any
@@ -122,7 +122,7 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
               <li key={row.category} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 text-sm">
                 <span className="text-xs font-medium tracking-wide text-slate-500">{row.category}</span>
                 <span className="h-2 overflow-hidden rounded-sm bg-slate-100">
-                  <span className="bar-grow block h-full rounded-sm bg-accent"
+                  <span className="bar-grow block h-full rounded-sm bg-slate-700"
                     style={{ width: row.findings > 0 ? `max(2px, ${(100 * row.findings) / widest}%)` : "0" }} />
                 </span>
                 <span className="text-right font-mono tabular-nums text-slate-800">{row.findings}</span>
