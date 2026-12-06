@@ -1,8 +1,8 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { NavLink, Route, Routes } from "react-router";
+import { NavLink, Route, Routes, useLocation } from "react-router";
 import { Loading } from "./pages/common";
 
-// Each page is its own chunk: the charts (Recharts) load only with the Overview.
+// Each page is its own chunk.
 const OverviewPage = lazy(() => import("./pages/Overview").then((m) => ({ default: m.OverviewPage })));
 const FindingsPage = lazy(() => import("./pages/Findings").then((m) => ({ default: m.FindingsPage })));
 const FindingDetailPage = lazy(() => import("./pages/FindingDetail").then((m) => ({ default: m.FindingDetailPage })));
@@ -38,10 +38,12 @@ const NAV: { to: string; label: string; icon: string; end?: boolean }[] = [
 ];
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  `group flex items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${
+  `relative flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors
+  after:absolute after:inset-x-3 after:-bottom-[9px] after:h-0.5 after:rounded-full after:bg-accent
+  after:transition-transform after:duration-200 ${
     isActive
-      ? "bg-gradient-to-r from-cyan-400/20 to-violet-500/20 text-slate-900 shadow-[inset_0_0_0_1px_rgb(34_211_238/0.35)]"
-      : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+      ? "text-slate-900 after:scale-x-100"
+      : "text-slate-500 after:scale-x-0 hover:bg-slate-100 hover:text-slate-900"
   }`;
 
 function Icon({ name }: { name: string }) {
@@ -61,34 +63,28 @@ function Icon({ name }: { name: string }) {
   );
 }
 
-/** The shield mark: a gradient shield with a check, SentinelCI's "verified before it ships". */
+/** The mark: a shield with a check, SentinelCI's "verified before it ships". */
 function Mark() {
   return (
-    <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
-      <defs>
-        <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#22d3ee" />
-          <stop offset="1" stopColor="#8b5cf6" />
-        </linearGradient>
-      </defs>
-      <path d="M16 2 4 7v8c0 7 5 12.5 12 15 7-2.5 12-8 12-15V7z" fill="url(#mark)" opacity="0.95" />
-      <path d="m10.5 16 4 4 7-8" fill="none" stroke="#040712" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+      <path d="M16 2.5 5 7v7.5c0 6.6 4.6 11.7 11 14 6.4-2.3 11-7.4 11-14V7z" fill="#4f8cff" />
+      <path d="m11 16 3.6 3.6L21.5 12.5" fill="none" stroke="#0c0e11" strokeWidth="2.6" strokeLinecap="round"
+        strokeLinejoin="round" />
     </svg>
   );
 }
 
 export function App() {
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-slate-50/70 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
           <span className="flex shrink-0 items-center gap-2.5">
             <Mark />
             <span className="leading-tight">
-              <span className="block text-base font-bold tracking-tight text-slate-900">SentinelCI</span>
-              <span className="block text-[0.65rem] font-medium uppercase tracking-[0.18em] text-slate-500">
-                Supply-chain gate
-              </span>
+              <span className="block text-[0.95rem] font-semibold tracking-tight text-slate-900">SentinelCI</span>
+              <span className="block text-[0.68rem] text-slate-500">Supply-chain gate</span>
             </span>
           </span>
           <nav className="flex flex-1 items-center gap-1 overflow-x-auto" aria-label="Main">
@@ -100,16 +96,17 @@ export function App() {
             ))}
           </nav>
           <span
-            className="pill hidden shrink-0 bg-emerald-100 text-emerald-700 shadow-[inset_0_0_0_1px_rgb(52_227_164/0.3)] 2xl:inline-flex"
+            className="hidden shrink-0 items-center gap-2 rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-500 xl:inline-flex"
             title="Every verdict comes from the Rego policies; AI output is shown as advice only."
           >
-            <span className="pulse-dot" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-700" aria-hidden="true" />
             Deterministic gate · AI advises
           </span>
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-6 py-8">
         <Suspense fallback={<Loading />}>
+          <div key={pathname} className="page-enter">
           <Routes>
             <Route path="/" element={<OverviewPage />} />
             <Route path="/findings" element={<FindingsPage />} />
@@ -125,10 +122,12 @@ export function App() {
             <Route path="/policies" element={<PoliciesPage />} />
             <Route path="*" element={<p>No such page.</p>} />
           </Routes>
+          </div>
         </Suspense>
       </main>
-      <footer className="mx-auto max-w-7xl px-6 pb-8 text-xs text-slate-400">
-        SentinelCI · every decision is signed, replayable evidence · AI output never changes a verdict
+      <footer className="mx-auto max-w-7xl border-t border-slate-200 px-6 py-6 text-xs text-slate-400">
+        SentinelCI · every decision records the digests of its inputs and can be replayed · AI output never changes a
+        verdict
       </footer>
     </div>
   );

@@ -3,7 +3,7 @@ import { asVerdict } from "../api/decision";
 
 // Pills on the dark console: a tinted fill, a bright label and a hairline ring of the same hue.
 const RED = "bg-red-100 text-red-700 ring-1 ring-inset ring-red-600/40";
-const RED_SOLID = "bg-gradient-to-r from-rose-600 to-red-500 text-white shadow-[0_0_16px_-2px_rgb(255_77_109/0.7)]";
+const RED_SOLID = "bg-red-600 text-[#fff]";
 const AMBER = "bg-amber-100 text-amber-700 ring-1 ring-inset ring-amber-400/40";
 const GREEN = "bg-emerald-100 text-emerald-700 ring-1 ring-inset ring-emerald-700/40";
 const SKY = "bg-sky-100 text-sky-700 ring-1 ring-inset ring-sky-400/40";
@@ -34,7 +34,7 @@ export function Failure({ error }: { error: unknown }) {
 export function Loading() {
   return (
     <p className="flex items-center gap-2 text-sm text-slate-500">
-      <span className="h-3 w-3 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" aria-hidden="true" />
+      <span className="h-3 w-3 animate-spin rounded-full border-2 border-accent border-t-transparent" aria-hidden="true" />
       Loading…
     </p>
   );

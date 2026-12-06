@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import { ApiError, EXPLANATION_REFUSED, getCorrelation, getExplanation, getFinding } from "../api/client";
 import { groupOf } from "../api/correlation";
 import { asExplanation, referenceLink } from "../api/explanation";
-import { asFinding } from "../api/finding";
+import { asFinding, FACTOR_NAMES } from "../api/finding";
 import { Badge, Failure, Loading, utc } from "./common";
 
 /** One finding (its fingerprint): as the latest run reported it, where else it was seen, its root-cause group in
@@ -31,6 +31,29 @@ export function FindingDetailPage() {
       <dl className="mt-3 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
         <dt className="text-slate-500">Where</dt>
         <dd className="font-mono text-xs">{finding.path ?? "—"}{finding.line !== null ? `:${finding.line}` : ""}</dd>
+        {finding.factors.length > 0 && (
+          <>
+            <dt className="text-slate-500">Score</dt>
+            <dd aria-label="Score factors" className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+              <span className="text-slate-500">100</span>
+              {finding.factors.map(([key, value]) => (
+                <span key={key} className="flex items-center gap-1.5">
+                  <span className="text-slate-500">×</span>
+                  <span className="rounded border border-slate-200 bg-white px-1.5 py-0.5" title={FACTOR_NAMES[key] ?? key}>
+                    <span className="text-slate-500">{FACTOR_NAMES[key] ?? key}</span>{" "}
+                    <span className="text-slate-900">{value.toFixed(2)}</span>
+                  </span>
+                </span>
+              ))}
+              {finding.score !== null && (
+                <>
+                  <span className="text-slate-500">=</span>
+                  <span className="font-semibold text-slate-900">{finding.score}</span>
+                </>
+              )}
+            </dd>
+          </>
+        )}
         <dt className="text-slate-500">CVE</dt>
         <dd>{finding.cves.length ? finding.cves.join(", ") : "—"}</dd>
         <dt className="text-slate-500">Fingerprint</dt>

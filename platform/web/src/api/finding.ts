@@ -17,7 +17,27 @@ export interface FindingView {
   line: number | null;
   priority: string | null;
   score: number | null;
+  /** The risk model's factors as recorded (SPEC 6.2: risk = 100 × S × E × X × R), in that order, then any other
+   * key; only numbers are kept. Empty when the finding records none. */
+  factors: [string, number][];
   cves: string[];
+}
+
+/** The four factors of SPEC 6.2, in the formula's order. */
+export const FACTOR_NAMES: Record<string, string> = {
+  S: "severity",
+  E: "exploitability",
+  X: "exposure",
+  R: "reachability",
+};
+
+function factorsOf(value: unknown): [string, number][] {
+  if (!isRecord(value)) return [];
+  const order = Object.keys(FACTOR_NAMES);
+  const rank = (key: string) => (order.includes(key) ? order.indexOf(key) : order.length);
+  return Object.entries(value)
+    .filter((entry): entry is [string, number] => typeof entry[1] === "number" && Number.isFinite(entry[1]))
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -50,6 +70,7 @@ export function asFinding(document: unknown): FindingView {
     line: count(location.start_line),
     priority: text(risk.priority),
     score: count(risk.score),
+    factors: factorsOf(risk.factors),
     cves,
   };
 }

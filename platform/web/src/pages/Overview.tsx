@@ -1,40 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
-import { Bar, BarChart, Cell, Pie, PieChart, Tooltip, XAxis, YAxis } from "recharts";
 import { getMetrics } from "../api/client";
 import { CATEGORIES, PRIORITIES } from "../api/finding";
 import { openFindings, totalBy } from "../metrics";
 import { Failure, Loading } from "./common";
 
-/** Each priority's colour, used by its card, its slice of the ring and nothing else. */
+/** Each priority's colour: its card's marker and its share of the bar, nothing else. */
 const PRIORITY_COLOR: Record<string, string> & { unscored: string } = {
-  P0: "#ff4d6d",
-  P1: "#ff9f43",
-  P2: "#fbbf24",
-  P3: "#38bdf8",
-  P4: "#8b9cc0",
-  unscored: "#4b5a7a",
+  P0: "#e5484d",
+  P1: "#f08c3a",
+  P2: "#e9b949",
+  P3: "#4f8cff",
+  P4: "#6b7380",
+  unscored: "#3a404a",
 };
 
+/** What the gate does with each priority (SPEC 6.3): SC-002 blocks a P0 without a valid waiver, in any
+ * context; SC-006 warns on a P1. The others are reported, not gated. */
 const PRIORITY_NOTE: Record<string, string> = {
-  P0: "blocks a release unless waived",
-  P1: "warns (blocks in strict)",
+  P0: "blocks unless waived (SC-002)",
+  P1: "warns (SC-006)",
   P2: "reported",
   P3: "reported",
-  P4: "informational",
+  P4: "reported",
   unscored: "no risk score",
-};
-
-const TOOLTIP = {
-  contentStyle: {
-    background: "#0f1830",
-    border: "1px solid #34456a",
-    borderRadius: 10,
-    color: "#eef3fb",
-    fontSize: 12,
-  },
-  itemStyle: { color: "#eef3fb" },
-  labelStyle: { color: "#8796b3" },
-  cursor: { fill: "rgb(34 211 238 / 0.08)" },
 };
 
 /** Open findings of the default branch's latest release runs (GET /metrics, `sentinel_findings_open`). */
@@ -46,11 +34,8 @@ export function OverviewPage() {
   return (
     <section>
       <div className="mb-8">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">Security posture</p>
-        <h1 className="mb-2 text-4xl font-bold">
-          <span className="glow-text">Overview</span>
-        </h1>
-        <p className="max-w-2xl text-sm text-slate-600">
+        <h1 className="mb-1.5 text-2xl font-semibold">Overview</h1>
+        <p className="max-w-2xl text-sm text-slate-500">
           Open findings of each repository's latest release run of its default branch.
         </p>
       </div>
@@ -70,84 +55,80 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
   const byCategory = totalBy(samples, "category");
   const priorities = [...PRIORITIES, "unscored"];
   const total = priorities.reduce((sum, p) => sum + (byPriority.get(p) ?? 0), 0);
-  const ring = priorities
-    .map((priority) => ({ priority, findings: byPriority.get(priority) ?? 0 }))
-    .filter((slice) => slice.findings > 0);
-  const chart = CATEGORIES.map((category) => ({ category, findings: byCategory.get(category) ?? 0 }));
+  const categories = CATEGORIES.map((category) => ({ category, findings: byCategory.get(category) ?? 0 }));
+  const widest = Math.max(1, ...categories.map((row) => row.findings));
   return (
     <>
-      <ul className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6" aria-label="Open findings by priority">
+      <ul className="stagger mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6" aria-label="Open findings by priority">
         {priorities.map((priority) => {
           const color = PRIORITY_COLOR[priority] ?? PRIORITY_COLOR.unscored;
-          const value = byPriority.get(priority) ?? 0;
           return (
-            <li
-              key={priority}
-              className="panel relative overflow-hidden p-4"
-              style={{ boxShadow: `0 0 0 1px ${color}33, 0 18px 40px -26px ${color}` }}
-            >
-              <span
-                className="absolute inset-x-0 top-0 h-0.5"
-                style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
-                aria-hidden="true"
-              />
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-wide" style={{ color }}>
-                <span className="h-2 w-2 rounded-full" style={{ background: color, boxShadow: `0 0 10px ${color}` }} />
+            <li key={priority} className="panel p-4">
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
+                <span className="h-2 w-2 rounded-sm" style={{ background: color }} aria-hidden="true" />
                 {priority}
               </div>
-              <div className="mt-2 text-4xl font-bold tabular-nums text-slate-900" data-testid={`priority-${priority}`}>
-                {value}
+              <div className="mt-3 font-mono text-3xl font-semibold tabular-nums text-slate-900"
+                data-testid={`priority-${priority}`}>
+                {byPriority.get(priority) ?? 0}
               </div>
-              <div className="mt-1 text-[0.7rem] text-slate-500">{PRIORITY_NOTE[priority]}</div>
+              <div className="mt-1 text-xs text-slate-500">{PRIORITY_NOTE[priority]}</div>
             </li>
           );
         })}
       </ul>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div className="grid gap-6 lg:grid-cols-2">
         <div className="panel p-6">
-          <h2 className="mb-1 font-semibold text-slate-900">By priority</h2>
-          <p className="mb-4 text-xs text-slate-500">What the risk model scored, out of {total} open findings.</p>
-          <div className="relative mx-auto h-[240px] w-[240px]">
-            <PieChart width={240} height={240}>
-              <Pie
-                data={ring}
-                dataKey="findings"
-                nameKey="priority"
-                innerRadius={78}
-                outerRadius={108}
-                paddingAngle={2}
-                stroke="none"
-                isAnimationActive={false}
-              >
-                {ring.map((slice) => (
-                  <Cell key={slice.priority} fill={PRIORITY_COLOR[slice.priority] ?? PRIORITY_COLOR.unscored} />
-                ))}
-              </Pie>
-              <Tooltip {...TOOLTIP} />
-            </PieChart>
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl font-bold tabular-nums text-slate-900">{total}</span>
-              <span className="text-xs uppercase tracking-widest text-slate-500">open</span>
-            </div>
+          <div className="mb-5 flex items-baseline justify-between">
+            <h2 className="font-semibold text-slate-900">By priority</h2>
+            <span className="text-sm text-slate-500">
+              <span className="font-mono font-semibold tabular-nums text-slate-900">{total}</span> open
+            </span>
           </div>
+          <div className="bar-grow flex h-3 overflow-hidden rounded-sm bg-slate-100" aria-hidden="true">
+            {priorities.map((priority) => {
+              const value = byPriority.get(priority) ?? 0;
+              return value > 0 ? (
+                <span key={priority} title={`${priority}: ${value}`}
+                  style={{ width: `${(100 * value) / total}%`, background: PRIORITY_COLOR[priority] }}
+                  className="h-full border-r border-slate-50 last:border-r-0" />
+              ) : null;
+            })}
+          </div>
+          <dl className="mt-5 grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+            {priorities.map((priority) => {
+              const value = byPriority.get(priority) ?? 0;
+              return (
+                <div key={priority} className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                  <dt className="flex items-center gap-2 text-slate-500">
+                    <span className="h-2 w-2 rounded-sm" style={{ background: PRIORITY_COLOR[priority] }} aria-hidden="true" />
+                    {priority}
+                  </dt>
+                  <dd className="font-mono tabular-nums text-slate-800">
+                    {total > 0 ? `${Math.round((100 * value) / total)}%` : "—"}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
         </div>
         <div className="panel p-6">
-          <h2 className="mb-1 font-semibold text-slate-900">By category</h2>
-          <p className="mb-4 text-xs text-slate-500">Which scanner family found them.</p>
-          <div className="overflow-x-auto">
-            <BarChart width={640} height={260} data={chart} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
-              <defs>
-                <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#22d3ee" />
-                  <stop offset="1" stopColor="#8b5cf6" />
-                </linearGradient>
-              </defs>
-              <XAxis dataKey="category" tick={{ fill: "#8796b3", fontSize: 11 }} axisLine={{ stroke: "#1f2c4a" }} tickLine={false} />
-              <YAxis allowDecimals={false} tick={{ fill: "#8796b3", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip {...TOOLTIP} />
-              <Bar dataKey="findings" fill="url(#bar)" radius={[6, 6, 0, 0]} maxBarSize={56} />
-            </BarChart>
+          <div className="mb-5 flex items-baseline justify-between">
+            <h2 className="font-semibold text-slate-900">By category</h2>
+            <span className="text-sm text-slate-500">scanner family</span>
           </div>
+          <ul className="space-y-3">
+            {categories.map((row) => (
+              <li key={row.category} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 text-sm">
+                <span className="text-xs font-medium tracking-wide text-slate-500">{row.category}</span>
+                <span className="h-2 overflow-hidden rounded-sm bg-slate-100">
+                  <span className="bar-grow block h-full rounded-sm bg-accent"
+                    style={{ width: row.findings > 0 ? `max(2px, ${(100 * row.findings) / widest}%)` : "0" }} />
+                </span>
+                <span className="text-right font-mono tabular-nums text-slate-800">{row.findings}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </>
