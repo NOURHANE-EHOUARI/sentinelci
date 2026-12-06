@@ -162,7 +162,7 @@ specification):
 - **One machine, one run.** Timing, replay and the AI steps were measured on one machine. The model server's
   out-of-memory kills cost one canary output, two explanations and two steps that were rerun.
 - **Signing uses a key pair on a laptop**, not keyless signing, and nothing is in a public transparency log.
-- **demo-shop's base image** carries Debian CVEs with no fix for trixie. They are waived until 13 December 2026,
+- **demo-shop's base image** carries Debian CVEs with no fix for trixie. They are waived until 13 or 15 December 2026,
   each with an owner and a justification (`.sentinel/waivers.yaml`), and must then be renewed or fixed.
 
 ## Repository layout
