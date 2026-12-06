@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getMetrics } from "../api/client";
 import { CATEGORIES, PRIORITIES } from "../api/finding";
 import { openFindings, totalBy } from "../metrics";
+import { CountUp } from "../motion";
 import { Failure, Loading } from "./common";
 
 /** Each priority's colour: its card's marker and its share of the bar, nothing else. */
@@ -63,14 +64,15 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
         {priorities.map((priority) => {
           const color = PRIORITY_COLOR[priority] ?? PRIORITY_COLOR.unscored;
           return (
-            <li key={priority} className="panel p-4">
+            <li key={priority} className="panel lift relative overflow-hidden p-4">
+              <span className="bar-grow absolute inset-x-0 top-0 h-0.5" style={{ background: color }} aria-hidden="true" />
               <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
                 <span className="h-2 w-2 rounded-sm" style={{ background: color }} aria-hidden="true" />
                 {priority}
               </div>
               <div className="mt-3 font-mono text-3xl font-semibold tabular-nums text-slate-900"
                 data-testid={`priority-${priority}`}>
-                {byPriority.get(priority) ?? 0}
+                <CountUp value={byPriority.get(priority) ?? 0} />
               </div>
               <div className="mt-1 text-xs text-slate-500">{PRIORITY_NOTE[priority]}</div>
             </li>
@@ -78,11 +80,11 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
         })}
       </ul>
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="panel p-6">
+        <div className="panel lift p-6">
           <div className="mb-5 flex items-baseline justify-between">
             <h2 className="font-semibold text-slate-900">By priority</h2>
             <span className="text-sm text-slate-500">
-              <span className="font-mono font-semibold tabular-nums text-slate-900">{total}</span> open
+              <span className="font-mono font-semibold tabular-nums text-slate-900"><CountUp value={total} /></span> open
             </span>
           </div>
           <div className="bar-grow flex h-3 overflow-hidden rounded-sm bg-slate-100" aria-hidden="true">
@@ -95,7 +97,7 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
               ) : null;
             })}
           </div>
-          <dl className="mt-5 grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
+          <dl className="stagger mt-5 grid grid-cols-3 gap-x-4 gap-y-3 text-sm">
             {priorities.map((priority) => {
               const value = byPriority.get(priority) ?? 0;
               return (
@@ -112,12 +114,12 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
             })}
           </dl>
         </div>
-        <div className="panel p-6">
+        <div className="panel lift p-6">
           <div className="mb-5 flex items-baseline justify-between">
             <h2 className="font-semibold text-slate-900">By category</h2>
             <span className="text-sm text-slate-500">scanner family</span>
           </div>
-          <ul className="space-y-3">
+          <ul className="stagger space-y-3">
             {categories.map((row) => (
               <li key={row.category} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 text-sm">
                 <span className="text-xs font-medium tracking-wide text-slate-500">{row.category}</span>
@@ -125,7 +127,7 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
                   <span className="bar-grow block h-full rounded-sm bg-slate-700"
                     style={{ width: row.findings > 0 ? `max(2px, ${(100 * row.findings) / widest}%)` : "0" }} />
                 </span>
-                <span className="text-right font-mono tabular-nums text-slate-800">{row.findings}</span>
+                <span className="text-right font-mono tabular-nums text-slate-800"><CountUp value={row.findings} /></span>
               </li>
             ))}
           </ul>

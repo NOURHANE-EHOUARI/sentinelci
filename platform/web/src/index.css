@@ -44,7 +44,10 @@
 
   body {
     min-height: 100vh;
-    background: var(--color-slate-50);
+    background-color: var(--color-slate-50);
+    /* A faint paper grain, drawn inline: no image to fetch. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
     color: var(--color-slate-900);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -97,8 +100,28 @@
     background: var(--color-slate-100);
   }
 
+  tbody td:first-child {
+    transition: box-shadow 180ms ease;
+  }
+
+  tbody tr:hover td:first-child {
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+
   a {
     transition: color 140ms ease;
+  }
+
+  main a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: color 140ms ease, background-size 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  main a:hover {
+    background-size: 100% 1px;
   }
 
   pre,
@@ -135,12 +158,17 @@
   .panel {
     border-radius: 0.5rem;
     background: var(--color-white);
-    box-shadow: 0 0 0 1px var(--color-slate-200);
-    transition: box-shadow 160ms ease;
+    box-shadow: 0 0 0 1px var(--color-slate-200), 0 1px 2px rgb(60 40 20 / 0.04);
+    transition: box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .panel:hover {
-    box-shadow: 0 0 0 1px var(--color-slate-300);
+    box-shadow: 0 0 0 1px var(--color-slate-300), 0 1px 2px rgb(60 40 20 / 0.04);
+  }
+
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px var(--color-slate-300), 0 14px 28px -18px rgb(60 40 20 / 0.45);
   }
 
   .pill {
@@ -178,13 +206,13 @@
 }
 
 .page-enter {
-  animation: settle 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: settle 320ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 /* Rows and cards arrive one after another: the first dozen staggered, the rest together. */
 .page-enter tbody tr,
 .stagger > * {
-  animation: settle 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: settle 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 .page-enter tbody tr:nth-child(1),
@@ -199,6 +227,8 @@
 .stagger > :nth-child(5) { animation-delay: 160ms; }
 .page-enter tbody tr:nth-child(6),
 .stagger > :nth-child(6) { animation-delay: 190ms; }
+.stagger > :nth-child(7) { animation-delay: 220ms; }
+.stagger > :nth-child(n + 8) { animation-delay: 250ms; }
 .page-enter tbody tr:nth-child(7) { animation-delay: 220ms; }
 .page-enter tbody tr:nth-child(8) { animation-delay: 250ms; }
 .page-enter tbody tr:nth-child(9) { animation-delay: 280ms; }
@@ -213,11 +243,80 @@
   animation-delay: 150ms;
 }
 
+/* The mark: the shield arrives, then its check is drawn. */
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mark {
+  animation: mark-in 500ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+.mark-check {
+  stroke-dasharray: 1;
+  animation: draw 450ms ease-out 380ms backwards;
+}
+
+/* The active tab's underline slides from tab to tab. */
+.nav-indicator {
+  left: 0;
+  transition: transform 340ms cubic-bezier(0.2, 0.7, 0.2, 1), width 340ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The score lands last, after its factors. */
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.score-pop {
+  display: inline-block;
+  animation: pop 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .page-enter tbody tr,
   .stagger > *,
-  .bar-grow {
+  .bar-grow,
+  .mark,
+  .mark-check,
+  .score-pop {
     animation: none;
+  }
+
+  .nav-indicator,
+  .panel,
+  main a {
+    transition: none;
+  }
+
+  .lift:hover {
+    transform: none;
   }
 }

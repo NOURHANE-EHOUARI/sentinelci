@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router";
 import { Loading } from "./pages/common";
 
@@ -38,13 +38,37 @@ const NAV: { to: string; label: string; icon: string; end?: boolean }[] = [
 ];
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  `relative flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors
-  after:absolute after:inset-x-3 after:-bottom-[9px] after:h-0.5 after:rounded-full after:bg-accent
-  after:transition-transform after:duration-200 ${
-    isActive
-      ? "text-slate-900 after:scale-x-100"
-      : "text-slate-500 after:scale-x-0 hover:bg-slate-100 hover:text-slate-900"
+  `flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    isActive ? "text-slate-900" : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
   }`;
+
+/** One underline under the active tab, which slides to the next tab rather than jumping. */
+function useIndicator(pathname: string) {
+  const nav = useRef<HTMLElement>(null);
+  const [box, setBox] = useState<{ left: number; width: number } | null>(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const active = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      setBox(active ? { left: active.offsetLeft + 12, width: active.offsetWidth - 24 } : null);
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [pathname]);
+  return { nav, box };
+}
+
+/** Whether the page has scrolled: the header then lifts off it with a soft shadow. */
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return scrolled;
+}
 
 function Icon({ name }: { name: string }) {
   return (
@@ -66,9 +90,9 @@ function Icon({ name }: { name: string }) {
 /** The mark: a shield with a check, SentinelCI's "verified before it ships". */
 function Mark() {
   return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+    <svg viewBox="0 0 32 32" className="mark h-7 w-7" aria-hidden="true">
       <path d="M16 2.5 5 7v7.5c0 6.6 4.6 11.7 11 14 6.4-2.3 11-7.4 11-14V7z" fill="#9e2a2b" />
-      <path d="m11 16 3.6 3.6L21.5 12.5" fill="none" stroke="#fffcf6" strokeWidth="2.6" strokeLinecap="round"
+      <path className="mark-check" pathLength={1} d="m11 16 3.6 3.6L21.5 12.5" fill="none" stroke="#fffcf6" strokeWidth="2.6" strokeLinecap="round"
         strokeLinejoin="round" />
     </svg>
   );
@@ -76,9 +100,12 @@ function Mark() {
 
 export function App() {
   const { pathname } = useLocation();
+  const { nav, box } = useIndicator(pathname);
+  const scrolled = useScrolled();
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50/90 backdrop-blur">
+      <header className={`sticky top-0 z-20 border-b border-slate-200 bg-slate-50/85 backdrop-blur transition-shadow
+        duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(60_40_20/0.35)]" : ""}`}>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
           <span className="flex shrink-0 items-center gap-2.5">
             <Mark />
@@ -87,13 +114,17 @@ export function App() {
               <span className="block text-[0.68rem] text-slate-500">Supply-chain gate</span>
             </span>
           </span>
-          <nav className="flex flex-1 items-center gap-1 overflow-x-auto" aria-label="Main">
+          <nav ref={nav} className="relative -my-3 flex flex-1 items-center gap-1 overflow-x-auto py-3" aria-label="Main">
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end ?? false} className={link}>
                 <Icon name={item.icon} />
                 {item.label}
               </NavLink>
             ))}
+            {box && (
+              <span className="nav-indicator absolute bottom-0 h-0.5 rounded-full bg-accent" aria-hidden="true"
+                style={{ transform: `translateX(${box.left}px)`, width: box.width }} />
+            )}
           </nav>
           <span
             className="hidden shrink-0 items-center gap-2 rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-500 xl:inline-flex"

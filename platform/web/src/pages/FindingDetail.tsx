@@ -34,7 +34,7 @@ export function FindingDetailPage() {
         {finding.factors.length > 0 && (
           <>
             <dt className="text-slate-500">Score</dt>
-            <dd aria-label="Score factors" className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+            <dd aria-label="Score factors" className="stagger flex flex-wrap items-center gap-1.5 font-mono text-xs">
               <span className="text-slate-500">100</span>
               {finding.factors.map(([key, value]) => (
                 <span key={key} className="flex items-center gap-1.5">
@@ -48,7 +48,7 @@ export function FindingDetailPage() {
               {finding.score !== null && (
                 <>
                   <span className="text-slate-500">=</span>
-                  <span className="font-semibold text-slate-900">{finding.score}</span>
+                  <span className="score-pop font-semibold text-slate-900">{finding.score}</span>
                 </>
               )}
             </dd>
