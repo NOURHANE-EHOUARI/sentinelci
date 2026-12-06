@@ -35,7 +35,10 @@ export function OverviewPage() {
   return (
     <section>
       <div className="mb-8">
-        <h1 className="mb-1.5 text-2xl font-semibold">Overview</h1>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-sky-700">Security posture</p>
+        <h1 className="mb-2 text-4xl font-semibold">
+          <span className="ink-gradient">Overview</span>
+        </h1>
         <p className="max-w-2xl text-sm text-slate-500">
           Open findings of each repository's latest release run of its default branch.
         </p>
@@ -64,13 +67,17 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
         {priorities.map((priority) => {
           const color = PRIORITY_COLOR[priority] ?? PRIORITY_COLOR.unscored;
           return (
-            <li key={priority} className="panel lift relative overflow-hidden p-4">
-              <span className="bar-grow absolute inset-x-0 top-0 h-0.5" style={{ background: color }} aria-hidden="true" />
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                <span className="h-2 w-2 rounded-sm" style={{ background: color }} aria-hidden="true" />
+            <li key={priority} className="panel lift glow-card relative overflow-hidden p-4"
+              style={{ ["--glow" as string]: color }}>
+              <span className="bar-grow absolute inset-x-0 top-0 h-1"
+                style={{ background: `linear-gradient(90deg, transparent, ${color} 30%, ${color} 70%, transparent)` }}
+                aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-wide" style={{ color }}>
+                <span className="h-2 w-2 rounded-full" style={{ background: color, boxShadow: `0 0 8px ${color}` }}
+                  aria-hidden="true" />
                 {priority}
               </div>
-              <div className="mt-3 font-mono text-3xl font-semibold tabular-nums text-slate-900"
+              <div className="mt-3 font-mono text-4xl font-semibold tabular-nums text-slate-900"
                 data-testid={`priority-${priority}`}>
                 <CountUp value={byPriority.get(priority) ?? 0} />
               </div>
@@ -87,7 +94,7 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
               <span className="font-mono font-semibold tabular-nums text-slate-900"><CountUp value={total} /></span> open
             </span>
           </div>
-          <div className="bar-grow flex h-3 overflow-hidden rounded-sm bg-slate-100" aria-hidden="true">
+          <div className="bar-grow sunken flex h-4 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
             {priorities.map((priority) => {
               const value = byPriority.get(priority) ?? 0;
               return value > 0 ? (
@@ -123,8 +130,8 @@ function Counts({ samples }: { samples: NonNullable<ReturnType<typeof openFindin
             {categories.map((row) => (
               <li key={row.category} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-3 text-sm">
                 <span className="text-xs font-medium tracking-wide text-slate-500">{row.category}</span>
-                <span className="h-2 overflow-hidden rounded-sm bg-slate-100">
-                  <span className="bar-grow block h-full rounded-sm bg-slate-700"
+                <span className="sunken h-2.5 overflow-hidden rounded-full bg-slate-100">
+                  <span className="bar-grow ink-bar block h-full rounded-full"
                     style={{ width: row.findings > 0 ? `max(2px, ${(100 * row.findings) / widest}%)` : "0" }} />
                 </span>
                 <span className="text-right font-mono tabular-nums text-slate-800"><CountUp value={row.findings} /></span>

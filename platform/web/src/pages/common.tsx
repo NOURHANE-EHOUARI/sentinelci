@@ -3,7 +3,7 @@ import { asVerdict } from "../api/decision";
 
 // Pills: a tinted fill, a darker label and a hairline ring of the same hue.
 const RED = "bg-red-100 text-red-700 ring-1 ring-inset ring-red-600/40";
-const RED_SOLID = "bg-red-600 text-[#fff]";
+const RED_SOLID = "bg-gradient-to-b from-red-600 to-red-700 text-[#fff] shadow-[0_2px_10px_-2px_rgb(210_59_46/0.65)]";
 const AMBER = "bg-amber-100 text-amber-700 ring-1 ring-inset ring-amber-400/40";
 const GREEN = "bg-emerald-100 text-emerald-700 ring-1 ring-inset ring-emerald-700/40";
 // LOW is indigo, not sky: sky is the accent (links), and a red-tinted LOW would read as danger.

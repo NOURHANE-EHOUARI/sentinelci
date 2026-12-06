@@ -105,7 +105,7 @@ export function App() {
   return (
     <div className="min-h-screen">
       <header className={`sticky top-0 z-20 border-b border-slate-200 bg-slate-50/85 backdrop-blur transition-shadow
-        duration-300 ${scrolled ? "shadow-[0_6px_24px_-12px_rgb(60_40_20/0.35)]" : ""}`}>
+        duration-300 ${scrolled ? "shadow-[0_10px_30px_-14px_rgb(60_40_20/0.45)]" : "shadow-[0_1px_0_rgb(255_255_255/0.7)_inset]"}`}>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
           <span className="flex shrink-0 items-center gap-2.5">
             <Mark />
