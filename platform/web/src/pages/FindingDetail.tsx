@@ -20,7 +20,7 @@ export function FindingDetailPage() {
       <Link to="/findings" className="text-sm text-sky-700 hover:underline">
         ← Findings
       </Link>
-      <h1 className="mt-2 text-xl font-semibold">{finding.title}</h1>
+      <h1 className="mt-2 text-2xl font-bold">{finding.title}</h1>
       <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-slate-600">
         <Badge value={finding.severity} />
         <span>{finding.category}</span>

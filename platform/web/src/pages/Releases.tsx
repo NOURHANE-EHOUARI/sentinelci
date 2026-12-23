@@ -27,7 +27,7 @@ export function ReleasesPage() {
 
   return (
     <section>
-      <h1 className="mb-1 text-xl font-semibold">Releases & evidence</h1>
+      <h1 className="mb-2 text-3xl font-bold">Releases & evidence</h1>
       <p className="mb-4 text-sm text-slate-600">
         Each release the gate decided on, and what <code>sentinel verify</code> found about the signed image.
         Kyverno verifies again at admission: this page shows the record, it admits nothing.

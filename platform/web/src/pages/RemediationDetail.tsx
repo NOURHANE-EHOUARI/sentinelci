@@ -22,7 +22,7 @@ export function RemediationDetailPage() {
       <Link to="/remediations" className="text-sm text-sky-700 hover:underline">
         ← Remediation
       </Link>
-      <h1 className="mt-2 flex flex-wrap items-center gap-3 text-xl font-semibold">
+      <h1 className="mt-2 flex flex-wrap items-center gap-3 text-2xl font-bold">
         {view.contradicts ? (
           <span className="rounded bg-red-100 px-1.5 py-0.5 text-xs font-semibold text-red-800">
             {view.outcome}?

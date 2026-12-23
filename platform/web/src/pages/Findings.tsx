@@ -38,7 +38,7 @@ export function FindingsPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-xl font-semibold">Findings</h1>
+      <h1 className="mb-5 text-3xl font-bold">Findings</h1>
       <div className="mb-4 flex flex-wrap gap-3 text-sm">
         <Select label="Category" value={filters.category} options={CATEGORIES} onChange={(v) => set("category", v)} />
         <Select label="Severity" value={filters.severity} options={SEVERITIES} onChange={(v) => set("severity", v)} />

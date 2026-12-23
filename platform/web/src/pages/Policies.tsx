@@ -14,7 +14,7 @@ export function PoliciesPage() {
 
   return (
     <section>
-      <h1 className="mb-1 text-xl font-semibold">Policies & waivers</h1>
+      <h1 className="mb-2 text-3xl font-bold">Policies & waivers</h1>
       <p className="mb-6 text-sm text-slate-600">
         What the gate decided with, as recorded. Nothing here changes a verdict or a waiver: waivers are added and
         removed by reviewed pull requests to <code>.sentinel/waivers.yaml</code>.

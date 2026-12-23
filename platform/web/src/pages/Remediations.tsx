@@ -32,7 +32,7 @@ export function RemediationsPage() {
 
   return (
     <section>
-      <h1 className="mb-1 text-xl font-semibold">Remediation</h1>
+      <h1 className="mb-2 text-3xl font-bold">Remediation</h1>
       <p className="mb-4 text-sm text-slate-600">
         Each fix the remediation loop proposed, and what its verification gate found. A verified fix is a pull
         request a person reviews and merges: the bot never merges.

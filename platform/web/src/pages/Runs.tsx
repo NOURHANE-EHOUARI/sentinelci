@@ -36,7 +36,7 @@ export function RunsPage() {
 
   return (
     <section>
-      <h1 className="mb-4 text-xl font-semibold">Runs</h1>
+      <h1 className="mb-5 text-3xl font-bold">Runs</h1>
       <div className="mb-4 flex flex-wrap gap-3 text-sm">
         <label className="flex items-center gap-2">
           Context

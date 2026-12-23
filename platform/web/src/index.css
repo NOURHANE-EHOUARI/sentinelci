@@ -1,94 +1,121 @@
 @import "tailwindcss";
 
-/* The dashboard's theme: warm paper and ink, with one red.
+/* The dashboard's theme: a night-blue console with one bright blue.
  *
  * The pages keep Tailwind's semantic names (bg-white for a surface, text-slate-500 for muted text, red for
  * danger...). This theme maps those names, so every page follows it without a per-page rewrite: "white" is a
- * raised sheet, the slate scale runs from the page's beige (50) to its ink (900), and sky, the pages' link
- * colour, is the accent: a deep oxblood. Danger keeps a brighter, warmer red; the other hues keep Tailwind's
- * light shades. */
+ * raised panel, the slate scale runs from the page's navy (50) to its brightest text (900), and sky, the pages'
+ * link colour, is a light blue. The status hues (red, amber, emerald, indigo, violet) are remapped the same
+ * way: their light shades become deep tints for fills, their dark shades light tints for text, so a pill reads
+ * on the navy. Fonts are the system's: Inter and JetBrains Mono when installed, nothing fetched. */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --color-white: #fffcf6;
+  --color-white: #121a2b;
 
-  --color-slate-50: #f4eee2;
-  --color-slate-100: #ece4d4;
-  --color-slate-200: #e0d5c0;
-  --color-slate-300: #cdbfa6;
-  --color-slate-400: #a8997e;
-  --color-slate-500: #7c705c;
-  --color-slate-600: #5f5545;
-  --color-slate-700: #463e32;
-  --color-slate-800: #2f2a22;
-  --color-slate-900: #1f1a15;
+  --color-slate-50: #0b1120;
+  --color-slate-100: #172033;
+  --color-slate-200: #232d44;
+  --color-slate-300: #313c55;
+  --color-slate-400: #66748c;
+  --color-slate-500: #8b95a8;
+  --color-slate-600: #a4adbf;
+  --color-slate-700: #c2c9d6;
+  --color-slate-800: #dde2ea;
+  --color-slate-900: #f8fafc;
 
-  --color-red-600: #d23b2e;
-  --color-red-700: #b3261e;
+  --color-sky-100: #172554;
+  --color-sky-400: #3b82f6;
+  --color-sky-700: #6aa8ff;
+  --color-sky-800: #9cc4ff;
 
-  --color-sky-100: #f5e1dc;
-  --color-sky-400: #b04a44;
-  --color-sky-700: #8e1f24;
-  --color-sky-800: #6e171b;
+  --color-red-50: #1d1216;
+  --color-red-100: #3a161b;
+  --color-red-200: #5a2027;
+  --color-red-600: #ef4444;
+  --color-red-700: #ff8a8a;
+  --color-red-800: #ffb4b4;
 
-  --color-console-ink: #f1e9da;
-  --color-accent: #9e2a2b;
+  --color-amber-50: #1e1a10;
+  --color-amber-100: #33280e;
+  --color-amber-200: #4d3b12;
+  --color-amber-400: #f5a524;
+  --color-amber-700: #fbc65a;
+  --color-amber-900: #fde4a8;
+
+  --color-emerald-100: #0e2b22;
+  --color-emerald-700: #4ade80;
+
+  --color-indigo-50: #1a1f45;
+  --color-indigo-200: #353d7c;
+  --color-indigo-700: #aab6ff;
+
+  --color-violet-50: #221a3d;
+  --color-violet-200: #42317a;
+  --color-violet-700: #c9b8ff;
+
+  --color-console-ink: #0a0f1c;
+  --color-accent: #2f6fef;
+  --color-accent-bright: #4c8dff;
+  --color-ok: #22c55e;
 }
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {
     min-height: 100vh;
     background-color: var(--color-slate-50);
-    /* A faint paper grain, drawn inline: no image to fetch. */
-    background-image:
-      radial-gradient(55rem 26rem at 88% -8%, rgb(158 42 43 / 0.10), transparent 70%),
-      radial-gradient(45rem 24rem at -8% 4%, rgb(217 173 60 / 0.12), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-attachment: fixed;
-    color: var(--color-slate-900);
+    /* One soft blue light behind the top of every page. */
+    background-image: radial-gradient(60rem 28rem at 50% -6rem, rgb(47 111 239 / 0.22), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--color-slate-800);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.01em;
+    color: var(--color-slate-900);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
   }
 
   ::selection {
-    background: rgb(158 42 43 / 0.18);
+    background: rgb(47 111 239 / 0.35);
   }
 
-  /* Tables: every page's lists. A flat card, quiet headers, a row lights up under the pointer. */
+  /* Tables: every page's lists. A dark card with a hairline frame; a row lights up under the pointer. */
   table {
     overflow: hidden;
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
     background: var(--color-white);
     box-shadow:
       0 0 0 1px var(--color-slate-200),
-      0 1px 0 rgb(255 255 255 / 0.8) inset,
-      0 18px 36px -24px rgb(70 40 20 / 0.35);
+      0 1px 0 rgb(255 255 255 / 0.04) inset,
+      0 24px 48px -28px rgb(0 0 0 / 0.7);
   }
 
   thead th {
-    background: var(--color-slate-100);
+    background: rgb(255 255 255 / 0.025);
     color: var(--color-slate-500);
+    font-family: var(--font-mono);
     font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   th,
   td {
-    padding: 0.65rem 0.85rem !important;
+    padding: 0.7rem 0.9rem !important;
   }
 
   /* The pages draw row lines with a bare border-b, which Tailwind v4 colours with the text: a hairline instead. */
@@ -103,7 +130,7 @@
   }
 
   tbody tr:hover {
-    background: var(--color-slate-100);
+    background: rgb(76 141 255 / 0.06);
   }
 
   tbody td:first-child {
@@ -111,7 +138,7 @@
   }
 
   tbody tr:hover td:first-child {
-    box-shadow: inset 3px 0 0 var(--color-accent);
+    box-shadow: inset 2px 0 0 var(--color-accent-bright);
   }
 
   a {
@@ -137,12 +164,12 @@
 
   select,
   input {
-    border-radius: 0.375rem;
+    border-radius: 0.5rem;
     border: 1px solid var(--color-slate-300);
     background: var(--color-white);
     color: var(--color-slate-900);
-    padding: 0.3rem 0.6rem;
-    transition: border-color 140ms ease;
+    padding: 0.35rem 0.65rem;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
   }
 
   select:hover,
@@ -154,82 +181,133 @@
   input:focus-visible,
   button:focus-visible,
   a:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-bright);
     outline-offset: 2px;
   }
 }
 
 @layer components {
-  /* A raised panel, for the Overview. */
+  /* The white bar on top of the night page: its own ink, whatever the page's tokens say. */
+  .topbar {
+    background: #ffffff;
+    color: #0a1120;
+    border-bottom: 1px solid #e5e8ef;
+  }
+
+  .topbar-link {
+    color: #3b4458;
+  }
+
+  .topbar-link:hover {
+    color: #0a1120;
+    background: #f1f4f9;
+  }
+
+  .topbar-link[aria-current="page"] {
+    color: #0a1120;
+  }
+
+  .btn-blue {
+    border-radius: 0.375rem;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.2) inset, 0 6px 16px -6px rgb(47 111 239 / 0.7);
+  }
+
+  /* The small monospaced label above a title. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-slate-500);
+  }
+
+  /* A raised panel. */
   .panel {
-    border-radius: 0.75rem;
-    background: linear-gradient(180deg, #fffdf9, var(--color-white));
+    border-radius: 0.875rem;
+    background: var(--color-white);
     box-shadow:
       0 0 0 1px var(--color-slate-200),
-      0 1px 0 rgb(255 255 255 / 0.9) inset,
-      0 2px 4px rgb(70 40 20 / 0.04),
-      0 18px 36px -22px rgb(70 40 20 / 0.32);
+      0 1px 0 rgb(255 255 255 / 0.05) inset,
+      0 24px 48px -30px rgb(0 0 0 / 0.8);
     transition: box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .panel:hover {
     box-shadow:
       0 0 0 1px var(--color-slate-300),
-      0 1px 0 rgb(255 255 255 / 0.9) inset,
-      0 2px 4px rgb(70 40 20 / 0.05),
-      0 22px 40px -22px rgb(70 40 20 / 0.4);
+      0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 28px 52px -30px rgb(0 0 0 / 0.9);
   }
 
   .lift:hover {
-    transform: translateY(-4px);
-    box-shadow:
-      0 0 0 1px var(--color-slate-300),
-      0 1px 0 rgb(255 255 255 / 0.9) inset,
-      0 28px 48px -24px rgb(70 40 20 / 0.5);
+    transform: translateY(-3px);
   }
 
-  /* A priority card glows in its own colour (--glow), more under the pointer. */
-  .glow-card {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--glow) 28%, transparent),
-      0 1px 0 rgb(255 255 255 / 0.9) inset,
-      0 18px 34px -20px color-mix(in srgb, var(--glow) 70%, transparent);
+  /* The double frame around the Overview's priority cards: an outer rim lit from above, an inner tray. */
+  .frame {
+    border-radius: 1.25rem;
+    padding: 0.875rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02));
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 40px 80px -40px rgb(0 0 0 / 0.9);
   }
 
-  .glow-card.lift:hover {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--glow) 45%, transparent),
-      0 1px 0 rgb(255 255 255 / 0.9) inset,
-      0 28px 44px -20px color-mix(in srgb, var(--glow) 85%, transparent);
+  .tray {
+    border-radius: 0.875rem;
+    padding: 1.25rem;
+    background: var(--color-slate-50);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
   }
 
-  /* The title: ink that warms into the accent red. */
-  .ink-gradient {
-    background: linear-gradient(90deg, var(--color-slate-900) 0%, var(--color-slate-800) 35%, var(--color-accent) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* A step card in the tray, joined to the next by a short line (the tray's grid gap). */
+  .step {
+    position: relative;
+    border-radius: 0.75rem;
+    background: #182136;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 0 rgb(255 255 255 / 0.05) inset;
+    transition: box-shadow 200ms ease, transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  /* A track pressed into the sheet, and the ink that fills it. */
+  .step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--glow) 55%, transparent), 0 18px 36px -18px color-mix(in srgb, var(--glow) 60%, transparent);
+  }
+
+  @media (min-width: 80rem) {
+    .step-link::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -0.75rem;
+      width: 0.75rem;
+      height: 1px;
+      background: rgb(255 255 255 / 0.18);
+    }
+  }
+
+  /* A track set into the panel, and the blue that fills it. */
   .sunken {
-    box-shadow: inset 0 1px 2px rgb(70 40 20 / 0.18);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
   }
 
   .ink-bar {
-    background: linear-gradient(90deg, var(--color-accent), var(--color-red-600));
-    box-shadow: 0 0 10px -1px rgb(210 59 46 / 0.55);
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-bright));
+    box-shadow: 0 0 12px -2px rgb(76 141 255 / 0.7);
   }
 
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    border-radius: 0.25rem;
-    padding: 0.12rem 0.45rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
+    border-radius: 9999px;
+    padding: 0.14rem 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }
 }
@@ -362,11 +440,13 @@
 
   .nav-indicator,
   .panel,
+  .step,
   main a {
     transition: none;
   }
 
-  .lift:hover {
+  .lift:hover,
+  .step:hover {
     transform: none;
   }
 }

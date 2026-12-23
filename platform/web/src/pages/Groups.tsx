@@ -33,7 +33,7 @@ export function GroupsPage() {
   const reduction = view && view.unread === 0 ? alertReduction(view.groups.length, run.data.finding_count) : null;
   return (
     <section>
-      <h1 className="mb-1 text-xl font-semibold">Root-cause groups</h1>
+      <h1 className="mb-2 text-3xl font-bold">Root-cause groups</h1>
       <p className="mb-4 text-sm text-slate-600">
         {run.data.repo} · <span className="font-mono text-xs">{run.data.commit.slice(0, 12)}</span> · {run.data.context}{" "}
         run · recorded {utc(run.data.created_at)}. Advisory: the gate never reads these groups.

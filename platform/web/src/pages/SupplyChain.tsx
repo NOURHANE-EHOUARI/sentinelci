@@ -81,7 +81,7 @@ export function SupplyChainPage() {
   const carrying = passed.filter((row) => complete(row.report));
   return (
     <section>
-      <h1 className="mb-1 text-xl font-semibold">Supply chain</h1>
+      <h1 className="mb-2 text-3xl font-bold">Supply chain</h1>
       <p className="mb-4 text-sm text-slate-600">
         What the {RECENT} latest releases carry, as <code>sentinel verify</code> found it in the registry: the image's
         signature and its four attestations. Kyverno admits only an image that carries all of them.

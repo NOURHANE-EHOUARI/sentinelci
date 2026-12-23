@@ -16,7 +16,7 @@ export function RunDetailPage() {
       <Link to="/runs" className="text-sm text-sky-700 hover:underline">
         ← Runs
       </Link>
-      <h1 className="mt-2 flex items-center gap-3 text-xl font-semibold">
+      <h1 className="mt-2 flex items-center gap-3 text-2xl font-bold">
         {data.repo} @ <span className="font-mono text-base">{data.commit.slice(0, 12)}</span>
         <VerdictBadge value={data.verdict} />
       </h1>
