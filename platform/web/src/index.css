@@ -450,3 +450,226 @@
     transform: none;
   }
 }
+
+/* ---------- Home page ---------- */
+
+/* The hero: a wide blue light under the headline, and a second, smaller one that follows the pointer. */
+.hero {
+  background:
+    radial-gradient(48rem 22rem at 50% 62%, rgb(47 111 239 / 0.28), transparent 70%),
+    radial-gradient(70rem 36rem at 50% 70%, rgb(47 111 239 / 0.10), transparent 70%);
+}
+
+.hero-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(26rem 26rem at var(--mx, 50%) var(--my, 30%), rgb(76 141 255 / 0.13), transparent 70%);
+  transition: background 120ms linear;
+}
+
+/* The headline arrives word by word, rising out of a blur. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+.word {
+  display: inline-block;
+  animation: word-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms + 80ms);
+}
+
+/* The change's text types itself in. */
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.typed {
+  display: inline-block;
+  animation: type-in 900ms steps(36, end) backwards;
+}
+
+/* A step of the demo: dim until it runs, lit when it passes, red when it fails, faded when skipped. */
+.pipe-step {
+  background: #182136;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 0 rgb(255 255 255 / 0.05) inset;
+  transition: box-shadow 300ms ease, opacity 300ms ease, transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pipe-step[data-state="idle"] {
+  opacity: 0.55;
+}
+
+.pipe-step[data-state="ok"] {
+  box-shadow: 0 0 0 1px rgb(34 197 94 / 0.28), 0 14px 30px -20px rgb(34 197 94 / 0.6);
+}
+
+.pipe-step[data-state="skip"] {
+  opacity: 0.35;
+}
+
+.pipe-step.pipe-fail {
+  background: #2a1219;
+  box-shadow: 0 0 0 1px rgb(239 68 68 / 0.6), 0 16px 34px -14px rgb(239 68 68 / 0.7);
+  transform: translateY(-3px);
+}
+
+.pipe-step:hover {
+  transform: translateY(-3px);
+}
+
+.pipe-outcome {
+  background: #182136;
+  color: var(--color-slate-500);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+  transition: background 400ms ease, color 400ms ease, box-shadow 400ms ease;
+}
+
+.pipe-outcome.is-pass {
+  background: #0d2a1c;
+  color: #4ade80;
+  box-shadow: 0 0 0 1px rgb(34 197 94 / 0.55), 0 18px 40px -16px rgb(34 197 94 / 0.55);
+}
+
+.pipe-outcome.is-block {
+  background: #2a1219;
+  color: #ff8a8a;
+  box-shadow: 0 0 0 1px rgb(239 68 68 / 0.6), 0 18px 40px -16px rgb(239 68 68 / 0.6);
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.check-pop {
+  animation: check-pop 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Sections rise in as they scroll into view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* The stages' centre line, as on a timeline. */
+@media (min-width: 48rem) {
+  .stages::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--color-slate-200) 8%, var(--color-slate-200) 92%, transparent);
+  }
+}
+
+/* A console card: a light that follows the pointer across it. */
+.spot-card {
+  background:
+    radial-gradient(16rem 16rem at var(--mx, -20rem) var(--my, -20rem), rgb(76 141 255 / 0.14), transparent 70%),
+    var(--color-white);
+  box-shadow: 0 0 0 1px var(--color-slate-200), 0 1px 0 rgb(255 255 255 / 0.04) inset;
+  transition: box-shadow 220ms ease, transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.spot-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgb(76 141 255 / 0.45), 0 24px 44px -24px rgb(47 111 239 / 0.6);
+}
+
+/* The closing band: rings of blue light that breathe slowly behind the text. */
+.rings-band {
+  background: linear-gradient(90deg, var(--color-slate-50) 30%, #0c1a3d);
+}
+
+.rings {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  width: 34rem;
+  height: 34rem;
+  transform: translateY(-50%);
+}
+
+.rings span {
+  position: absolute;
+  inset: calc(var(--n, 0) * 4rem);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(47 111 239 / 0.22), rgb(47 111 239 / 0.04) 70%);
+  box-shadow: 0 0 0 1px rgb(76 141 255 / 0.18);
+  animation: breathe 6s ease-in-out infinite;
+  animation-delay: calc(var(--n, 0) * -1.5s);
+}
+
+.rings span:nth-child(2) { --n: 1; }
+.rings span:nth-child(3) { --n: 2; }
+.rings span:nth-child(4) { --n: 3; }
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .typed,
+  .check-pop,
+  .rings span {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-spot,
+  .pipe-step,
+  .pipe-outcome,
+  .spot-card {
+    transition: none;
+  }
+
+  .pipe-step:hover,
+  .pipe-step.pipe-fail,
+  .spot-card:hover {
+    transform: none;
+  }
+}

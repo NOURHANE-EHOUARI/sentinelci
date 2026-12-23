@@ -1,8 +1,10 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { NavLink, Route, Routes, useLocation } from "react-router";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router";
+import { Icon } from "./icons";
 import { Loading } from "./pages/common";
 
 // Each page is its own chunk.
+const HomePage = lazy(() => import("./pages/Home").then((m) => ({ default: m.HomePage })));
 const OverviewPage = lazy(() => import("./pages/Overview").then((m) => ({ default: m.OverviewPage })));
 const FindingsPage = lazy(() => import("./pages/Findings").then((m) => ({ default: m.FindingsPage })));
 const FindingDetailPage = lazy(() => import("./pages/FindingDetail").then((m) => ({ default: m.FindingDetailPage })));
@@ -16,19 +18,8 @@ const RunsPage = lazy(() => import("./pages/Runs").then((m) => ({ default: m.Run
 const RunDetailPage = lazy(() => import("./pages/RunDetail").then((m) => ({ default: m.RunDetailPage })));
 const PoliciesPage = lazy(() => import("./pages/Policies").then((m) => ({ default: m.PoliciesPage })));
 
-// Stroke icons (24 x 24, currentColor), drawn here: no icon font or package to fetch.
-const ICONS: Record<string, ReactNode> = {
-  overview: <path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z" />,
-  findings: <path d="M11 4a7 7 0 1 0 4.95 11.95L20 20M11 8v4m0 3h.01" />,
-  releases: <path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10" />,
-  supply: <path d="M6 4h12M6 20h12M8 4v4a4 4 0 0 0 8 0V4M8 20v-4a4 4 0 0 1 8 0v4" />,
-  remediation: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z" />,
-  runs: <path d="M4 6h10M4 12h16M4 18h7M17 4l3 2-3 2" />,
-  policies: <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6zM9 12l2 2 4-4" />,
-};
-
 const NAV: { to: string; label: string; icon: string; end?: boolean }[] = [
-  { to: "/", label: "Overview", icon: "overview", end: true },
+  { to: "/overview", label: "Overview", icon: "overview" },
   { to: "/findings", label: "Findings", icon: "findings" },
   { to: "/releases", label: "Releases", icon: "releases" },
   { to: "/supply-chain", label: "Supply chain", icon: "supply" },
@@ -70,23 +61,6 @@ function useScrolled() {
   return scrolled;
 }
 
-function Icon({ name }: { name: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {ICONS[name]}
-    </svg>
-  );
-}
-
 /** The mark: a shield with a check, SentinelCI's "verified before it ships". */
 function Mark() {
   return (
@@ -107,13 +81,13 @@ export function App() {
       <header className={`topbar sticky top-0 z-20 transition-shadow duration-300
         ${scrolled ? "shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)]" : ""}`}>
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-6 py-3">
-          <span className="flex shrink-0 items-center gap-2.5">
+          <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="SentinelCI home">
             <Mark />
             <span className="leading-tight">
               <span className="block text-[1.05rem] font-bold tracking-tight">SentinelCI</span>
               <span className="block font-mono text-[0.62rem] uppercase tracking-[0.08em] text-[#6b7385]">Supply-chain gate</span>
             </span>
-          </span>
+          </Link>
           <nav ref={nav} className="relative -my-3 flex flex-1 items-center gap-1 overflow-x-auto py-3" aria-label="Main">
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end ?? false} className={link}>
@@ -134,11 +108,12 @@ export function App() {
           </span>
         </div>
       </header>
-      <main className="mx-auto max-w-7xl px-6 py-10">
+      <main className={pathname === "/" ? "" : "mx-auto max-w-7xl px-6 py-10"}>
         <Suspense fallback={<Loading />}>
           <div key={pathname} className="page-enter">
           <Routes>
-            <Route path="/" element={<OverviewPage />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/overview" element={<OverviewPage />} />
             <Route path="/findings" element={<FindingsPage />} />
             <Route path="/findings/:findingId" element={<FindingDetailPage />} />
             <Route path="/runs/:runId/groups" element={<GroupsPage />} />

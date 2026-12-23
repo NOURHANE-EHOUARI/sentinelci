@@ -19,7 +19,7 @@ describe("Overview", () => {
         body: 'sentinel_findings_open{priority="P0",category="SECRET"} 5\nsentinel_findings_open{priority="P2",category="IAC"} 16\n',
       },
     });
-    renderAt("/");
+    renderAt("/overview");
     expect((await screen.findByTestId("priority-P0")).textContent).toBe("5");
     expect(screen.getByTestId("priority-P2").textContent).toBe("16");
     expect(screen.getByTestId("priority-P1").textContent).toBe("0");
@@ -27,14 +27,14 @@ describe("Overview", () => {
 
   it("says there is no data yet rather than show zeros", async () => {
     fakeApi({ "/metrics": { body: "" } });
-    renderAt("/");
+    renderAt("/overview");
     expect(await screen.findByText(/No data yet/)).toBeTruthy();
     expect(screen.queryByTestId("priority-P0")).toBeNull();
   });
 
   it("says when the API fails", async () => {
     fakeApi({ "/metrics": { status: 503, body: "" } });
-    renderAt("/");
+    renderAt("/overview");
     expect((await screen.findByRole("alert")).textContent).toBe("The API answered 503.");
   });
 });
