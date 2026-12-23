@@ -68,13 +68,16 @@ function usePlayback(scenario: Scenario, replay: number) {
   return { reached, done: reached >= last };
 }
 
-function stepState(index: number, scenario: Scenario, reached: number): "idle" | "ok" | "fail" | "skip" {
+type StepState = "idle" | "run" | "ok" | "fail" | "skip";
+
+function stepState(index: number, scenario: Scenario, reached: number): StepState {
   if (scenario.failsAt !== null && index > scenario.failsAt) return reached >= scenario.failsAt ? "skip" : "idle";
+  if (index === reached + 1) return "run";
   if (index > reached) return "idle";
   return scenario.failsAt === index ? "fail" : "ok";
 }
 
-function Mark({ state }: { state: "idle" | "ok" | "fail" | "skip" }) {
+function Mark({ state }: { state: StepState }) {
   if (state === "ok") {
     return (
       <span className="check-pop grid h-5 w-5 place-items-center rounded-full bg-ok text-[#04110a]" aria-label="passed">
@@ -94,6 +97,7 @@ function Mark({ state }: { state: "idle" | "ok" | "fail" | "skip" }) {
     );
   }
   if (state === "skip") return <span className="font-mono text-[0.65rem] text-slate-400">skipped</span>;
+  if (state === "run") return <span className="spinner h-5 w-5 rounded-full" aria-label="running" />;
   return <span className="h-5 w-5 rounded-full ring-1 ring-slate-300" aria-hidden="true" />;
 }
 
@@ -130,6 +134,7 @@ function PipelineDemo() {
         <div className="mb-4 flex items-center gap-3 rounded-lg bg-white px-4 py-3 text-sm ring-1 ring-slate-200">
           <span className="rounded-full px-2.5 py-0.5 font-mono text-xs text-sky-700 ring-1 ring-sky-400/60">change:</span>
           <span key={scenario.key} className="typed font-mono text-[0.8rem] text-slate-800">{scenario.command}</span>
+          <span className="caret" aria-hidden="true" />
         </div>
         <ol className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7" aria-label="The path of a change">
           {STEPS.map((step, index) => {
@@ -260,20 +265,161 @@ function spotlight(event: MouseEvent<HTMLElement>) {
   event.currentTarget.style.setProperty("--my", `${event.clientY - box.top}px`);
 }
 
+/** A card that leans toward the pointer, lit where the pointer is. */
+function tilt(event: MouseEvent<HTMLElement>) {
+  spotlight(event);
+  if (!motionAllowed()) return;
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  event.currentTarget.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+  event.currentTarget.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+}
+
+function untilt(event: MouseEvent<HTMLElement>) {
+  event.currentTarget.style.setProperty("--rx", "0deg");
+  event.currentTarget.style.setProperty("--ry", "0deg");
+}
+
+const TOOLS = ["Gitleaks", "Opengrep", "Syft", "Grype", "Trivy", "zizmor", "OPA · Rego", "Cosign", "in-toto", "CycloneDX",
+  "Kyverno", "Argo CD", "kind", "Prometheus", "Grafana", "Ollama"];
+
+/** How far the stages have scrolled past the middle of the screen, 0 to 1, as --p on the element. */
+function useScrollProgress() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !motionAllowed()) {
+      element?.style.setProperty("--p", "1");
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const box = element.getBoundingClientRect();
+      const middle = window.innerHeight * 0.6;
+      const progress = Math.min(1, Math.max(0, (middle - box.top) / box.height));
+      element.style.setProperty("--p", progress.toFixed(4));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return ref;
+}
+
+/** The hero's background: points of light that drift, link up when close and lean away from the pointer.
+ * It draws only while motion is allowed and the tab is visible. */
+function HeroField() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element || !motionAllowed()) return;
+    const context = element.getContext("2d");
+    if (!context) return;
+    const ratio = Math.min(2, window.devicePixelRatio || 1);
+    let width = 0;
+    let height = 0;
+    const pointer = { x: -9999, y: -9999 };
+    const points = Array.from({ length: 70 }, () => ({
+      x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.00035, vy: (Math.random() - 0.5) * 0.00035,
+      r: Math.random() * 1.4 + 0.6,
+    }));
+    const resize = () => {
+      width = element.clientWidth;
+      height = element.clientHeight;
+      element.width = width * ratio;
+      element.height = height * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    const move = (event: PointerEvent) => {
+      const box = element.getBoundingClientRect();
+      pointer.x = event.clientX - box.left;
+      pointer.y = event.clientY - box.top;
+    };
+    let frame = 0;
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      const placed = points.map((point) => {
+        point.x = (point.x + point.vx + 1) % 1;
+        point.y = (point.y + point.vy + 1) % 1;
+        let x = point.x * width;
+        let y = point.y * height;
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 140 && distance > 0) {
+          const push = (1 - distance / 140) * 28;
+          x += (dx / distance) * push;
+          y += (dy / distance) * push;
+        }
+        return { x, y, r: point.r };
+      });
+      for (let i = 0; i < placed.length; i++) {
+        const a = placed[i]!;
+        for (let j = i + 1; j < placed.length; j++) {
+          const b = placed[j]!;
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 130) {
+            context.strokeStyle = `rgba(96, 150, 255, ${(0.22 * (1 - d / 130)).toFixed(3)})`;
+            context.lineWidth = 1;
+            context.beginPath();
+            context.moveTo(a.x, a.y);
+            context.lineTo(b.x, b.y);
+            context.stroke();
+          }
+        }
+      }
+      for (const point of placed) {
+        context.fillStyle = "rgba(156, 196, 255, 0.75)";
+        context.beginPath();
+        context.arc(point.x, point.y, point.r, 0, Math.PI * 2);
+        context.fill();
+      }
+      frame = requestAnimationFrame(draw);
+    };
+    const visibility = () => {
+      cancelAnimationFrame(frame);
+      if (!document.hidden) frame = requestAnimationFrame(draw);
+    };
+    resize();
+    frame = requestAnimationFrame(draw);
+    const watcher = new ResizeObserver(resize);
+    watcher.observe(element);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      cancelAnimationFrame(frame);
+      watcher.disconnect();
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
+  return <canvas ref={canvas} className="hero-field" aria-hidden="true" />;
+}
+
 const HEADLINE = ["The", "gate", "that", "ships", "only", "what", "it", "can", "prove."];
 
 export function HomePage() {
   const root = useReveal();
+  const stages = useScrollProgress();
   return (
     <div ref={root} className="home">
       <section className="hero relative overflow-hidden px-6 pb-20 pt-20" onMouseMove={spotlight}>
+        <HeroField />
         <div className="hero-spot" aria-hidden="true" />
         <div className="relative mx-auto max-w-4xl text-center">
           <p className="eyebrow mb-6">DevSecOps gate · policy as code · open source</p>
           <h1 className="mb-6 text-5xl font-bold leading-[1.06] sm:text-6xl">
             {HEADLINE.map((word, index) => (
               <Fragment key={index}>
-                <span className="word" style={{ "--i": index } as CSSProperties}>{word}</span>{" "}
+                <span className={index === HEADLINE.length - 1 ? "word shimmer" : "word"} style={{ "--i": index } as CSSProperties}>{word}</span>{" "}
               </Fragment>
             ))}
           </h1>
@@ -296,6 +442,17 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="mb-20" aria-label="Tools the gate runs and checks">
+        <p className="eyebrow mb-6 text-center">Assembled from tools people already trust</p>
+        <div className="marquee">
+          <div className="marquee-track">
+            {[...TOOLS, ...TOOLS].map((tool, index) => (
+              <span key={index} className="marquee-item" aria-hidden={index >= TOOLS.length}>{tool}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <p className="eyebrow mb-5 text-center">Right now</p>
         <LiveStrip />
@@ -304,7 +461,8 @@ export function HomePage() {
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <p className="eyebrow mb-3 text-center">Stage by stage</p>
         <h2 className="mb-14 text-center text-4xl">How a change earns its way out</h2>
-        <div className="stages relative">
+        <div ref={stages} className="stages relative">
+          <span className="stages-fill" aria-hidden="true" />
           {STAGES.map((stage, index) => (
             <div key={stage.title}
               className={`reveal grid gap-8 border-t border-slate-200 py-14 md:grid-cols-2 ${index % 2 ? "md:[&>div]:col-start-2" : ""}`}>
@@ -330,7 +488,7 @@ export function HomePage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PAGES.map((page) => (
             <li key={page.to} className="reveal">
-              <Link to={page.to} onMouseMove={spotlight} className="spot-card group block h-full rounded-2xl p-5">
+              <Link to={page.to} onMouseMove={tilt} onMouseLeave={untilt} className="spot-card group block h-full rounded-2xl p-5">
                 <span className="mb-4 grid h-9 w-9 place-items-center rounded-lg bg-sky-100 text-sky-700 ring-1 ring-sky-400/40">
                   <Icon name={page.icon} className="h-4 w-4" />
                 </span>
@@ -348,6 +506,8 @@ export function HomePage() {
       <section className="rings-band relative overflow-hidden border-y border-slate-200">
         <div className="rings" aria-hidden="true">
           <span /><span /><span /><span />
+          <i className="orbit"><b /></i>
+          <i className="orbit orbit-2"><b /></i>
         </div>
         <div className="relative mx-auto max-w-6xl px-6 py-20">
           <p className="eyebrow mb-4">The rule we never break</p>

@@ -673,3 +673,280 @@
     transform: none;
   }
 }
+
+/* ---------- Home page: more movement ---------- */
+
+.hero-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* The headline's last word: light that sweeps across it. */
+.shimmer {
+  background: linear-gradient(100deg, #f8fafc 20%, #9cc4ff 40%, #4c8dff 50%, #9cc4ff 60%, #f8fafc 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: word-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards, sweep 4.5s ease-in-out 1.4s infinite;
+  animation-delay: calc(var(--i) * 70ms + 80ms), 1.4s;
+}
+
+@keyframes sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  55%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* A blinking caret after the typed change. */
+.caret {
+  display: inline-block;
+  width: 0.5rem;
+  height: 1rem;
+  margin-left: -0.4rem;
+  background: var(--color-accent-bright);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The step that is running: a spinner, a light that scans across the card, a pulsing rim. */
+.spinner {
+  border: 2px solid rgb(76 141 255 / 0.25);
+  border-top-color: var(--color-accent-bright);
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pipe-step[data-state="run"] {
+  opacity: 1;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(76 141 255 / 0.7), 0 0 28px -6px rgb(76 141 255 / 0.8);
+  animation: rim 1s ease-in-out infinite;
+}
+
+.pipe-step[data-state="run"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(76 141 255 / 0.22) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: scan 900ms linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes rim {
+  50% {
+    box-shadow: 0 0 0 1px rgb(76 141 255 / 1), 0 0 40px -4px rgb(76 141 255 / 0.95);
+  }
+}
+
+/* A packet of light runs along the link once a step has passed. */
+@media (min-width: 80rem) {
+  .pipe-step[data-state="ok"].step-link::after {
+    background: linear-gradient(90deg, rgb(34 197 94 / 0.3), #4ade80, rgb(34 197 94 / 0.3));
+    background-size: 200% 100%;
+    box-shadow: 0 0 8px rgb(74 222 128 / 0.9);
+    height: 2px;
+    animation: packet 1.2s linear infinite;
+  }
+}
+
+@keyframes packet {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+/* The frame's rim: a slow beam of light that travels around it. */
+@property --beam {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.frame {
+  position: relative;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--beam), transparent 0 62%, rgb(76 141 255 / 0.9) 78%, #9cc4ff 82%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes beam {
+  to {
+    --beam: 360deg;
+  }
+}
+
+/* The tools strip, scrolling forever, faded at both ends. */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3.5rem;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-slate-400);
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.marquee-item:hover {
+  color: var(--color-slate-900);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 1.75rem));
+  }
+}
+
+/* The stages' centre line fills with blue as the page scrolls, a bright point at its tip. */
+@media (min-width: 48rem) {
+  .stages-fill {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    width: 2px;
+    margin-left: -0.5px;
+    height: calc(var(--p, 0) * 100%);
+    background: linear-gradient(180deg, transparent, var(--color-accent) 12%, var(--color-accent-bright));
+    box-shadow: 0 0 12px rgb(76 141 255 / 0.8);
+  }
+
+  .stages-fill::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #cfe0ff;
+    box-shadow: 0 0 14px 4px rgb(76 141 255 / 0.9);
+  }
+}
+
+/* The stage icons glow once their stage is in view. */
+.reveal.in .rounded-lg.bg-emerald-100 {
+  animation: icon-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes icon-glow {
+  50% {
+    box-shadow: 0 0 0 1px rgb(74 222 128 / 0.5), 0 0 22px -2px rgb(74 222 128 / 0.6);
+  }
+}
+
+/* Console cards lean toward the pointer. */
+.spot-card {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.spot-card:hover {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px);
+}
+
+/* Two points of light orbit the rings. */
+.orbit {
+  position: absolute;
+  inset: 2rem;
+  border-radius: 9999px;
+  animation: spin 14s linear infinite;
+}
+
+.orbit-2 {
+  inset: 7rem;
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+
+.orbit b {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #cfe0ff;
+  box-shadow: 0 0 16px 5px rgb(76 141 255 / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer,
+  .caret,
+  .spinner,
+  .pipe-step[data-state="run"],
+  .pipe-step[data-state="run"]::before,
+  .pipe-step[data-state="ok"].step-link::after,
+  .frame::before,
+  .marquee-track,
+  .reveal.in .rounded-lg.bg-emerald-100,
+  .orbit {
+    animation: none;
+  }
+
+  .shimmer {
+    color: var(--color-slate-900);
+    background: none;
+  }
+
+  .spot-card,
+  .spot-card:hover {
+    transform: none;
+  }
+}
