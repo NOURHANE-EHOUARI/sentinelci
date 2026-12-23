@@ -14,6 +14,13 @@ namespace. AI explains findings, groups them by root cause and proposes fixes. I
 > (ADR-0011, ADR-0014), with a Cosign key pair and nothing uploaded to the public Rekor log until keyless signing
 > (ADR-0016, step 2).
 
+## Demo
+
+[Watch the two-minute demo](docs/media/sentinelci-demo.mp4) (MP4, 5.6 MB, no sound): the gate's three scenarios
+on the console's home page (a clean change, a tampered scanner, a P0 finding), then each page of the console.
+It was recorded on a local replay of the gate's 4 and 5 December 2026 runs on demo-shop; on the Overview, the
+split of the 277 open findings by priority is illustrative.
+
 ## Why
 
 In March 2026 the Trivy scanner and its GitHub Action were compromised and turned into a credential stealer,
